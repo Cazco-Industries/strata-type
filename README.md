@@ -185,8 +185,9 @@ use `font-variant-ligatures: no-contextual` (or `font-feature-settings: "calt" 0
 With `calt` off, `dlig` or `ss11` turns the coding ligatures back on. Text
 ligatures (`ss10`) are opt-in.
 
-On desktop, install either the full-coverage variable TTF or the five static
-TTFs from [`dist/fonts/desktop/`](dist/fonts/desktop/). For terminal prompts,
+On desktop, install the five static TTFs (`Strata Mono`), the full-coverage
+variable TTF (`Strata Mono Variable`), or both, from
+[`dist/fonts/desktop/`](dist/fonts/desktop/). For terminal prompts,
 the five [Strata Mono Nerd Font Mono TTFs](dist/fonts/nerd/) add the Nerd Fonts
 icons, each one cell wide. Ship the [Mono OFL notice](dist/licenses/mono-LICENSE)
 and the [Nerd Fonts and icon-set notices](dist/licenses/nerd-fonts/) with them.

@@ -29,16 +29,44 @@ def font_entry(dist, path):
             'sha256': sha256_file(path)}
 
 
+def rename_desktop_variable(font, version):
+    """Name the desktop variable font Strata Mono Variable, as Inter does, so
+    installing it beside the statics gives two families rather than duplicates."""
+    family, ps_family = 'Strata Mono Variable', 'StrataMonoVariable'
+    names = font['name']
+    ps_ids = {6} | {i.postscriptNameID for i in font['fvar'].instances if i.postscriptNameID != 0xFFFF}
+    renamed = {}
+    for name_id in ps_ids:
+        old = names.getDebugName(name_id)
+        if not old or not old.startswith('StrataMono-'):
+            raise ValueError(f'Unexpected PostScript name {old!r} in name ID {name_id}')
+        renamed[name_id] = ps_family + old[len('StrataMono'):]
+    style = names.getDebugName(2)
+    renamed.update({1: family, 3: f'{renamed[6]};{version}', 4: f'{family} {style}', 25: ps_family})
+    for name_id in (16, 17, 18):
+        names.removeNames(nameID=name_id)
+    for name_id, value in renamed.items():
+        names.removeNames(nameID=name_id)
+        names.setName(value, name_id, 3, 1, 0x409)
+    stale = [(r.nameID, r.toUnicode()) for r in names.names
+             if r.toUnicode() == 'Strata Mono'
+             or (r.toUnicode().startswith(('Strata Mono ', 'StrataMono-'))
+                 and not r.toUnicode().startswith('Strata Mono Variable'))]
+    if stale:
+        raise ValueError(f'Desktop variable font keeps static names: {stale}')
+
+
 def write_mono_desktop(full_ttf, directory, version):
     directory.mkdir(parents=True)
     variable = directory / 'StrataMono[wght].ttf'
     with TTFont(full_ttf, recalcTimestamp=False) as full:
         full['head'].created = full['head'].modified = FONT_TIMESTAMP
+        rename_desktop_variable(full, version)
         full.save(variable)
 
     statics = []
     for weight, style in MONO_WEIGHTS.items():
-        with TTFont(variable, recalcTimestamp=False) as full:
+        with TTFont(full_ttf, recalcTimestamp=False) as full:
             source_widths = {name: width for name, (width, _) in full['hmtx'].metrics.items()}
             font = instantiateVariableFont(full, {'wght': weight}, inplace=True)
             family = 'Strata Mono'
@@ -125,7 +153,7 @@ def write_bundle(dist, build_dir, report, cand, icon_set, ver, nerd_patcher_zip=
         with TTFont(full_ttf, recalcTimestamp=False) as ft:
             ft['head'].created = ft['head'].modified = FONT_TIMESTAMP
             ft.flavor = 'woff2'
-            if face in ('sans', 'serif', 'mono'):
+            if face in ('sans', 'serif', 'mono', 'sans-rounded'):
                 ft.flavorData = WOFF2FlavorData(transformedTables=('glyf', 'loca', 'hmtx'))
             ft.save(full_woff_out)
         release['fonts'][face] = {

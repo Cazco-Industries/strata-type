@@ -114,7 +114,7 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
   - Apps that switch `calt` off can turn the coding ligatures back on with `dlig` or `ss11` (`Operator ligatures`).
   - A ligature wins over a variant of the same characters, as in Fira Code: `cv28` dots in `{..}` and the `ss06` thin `\` in `/\` show only with `calt` off.
   - Text ligatures (`fi`, `fl`, `Tl` and others) are opt-in through `ss10`.
-- **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) holds the full-coverage variable font `StrataMono[wght].ttf` and five static weights, Light (`300`) to Bold (`700`). Install one or the other, not both, so apps see a single `Strata Mono` family.
+- **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) holds the full-coverage variable font `StrataMono[wght].ttf` and five static weights, Light (`300`) to Bold (`700`). The statics install as `Strata Mono`. The variable font installs as `Strata Mono Variable`, as Inter does, so both can be installed side by side.
 - **Nerd Font Mono TTFs:** [`dist/fonts/nerd/`](../dist/fonts/nerd/) holds the same five weights as `StrataMono Nerd Font Mono`, with the Nerd Fonts 3.5.1 icon sets added for terminal prompts and editors. Each icon is one cell wide, and the Strata glyphs and shaping are unchanged. The Strata outlines are under the [Mono OFL notice](../licenses/mono-LICENSE); the Nerd Fonts and icon-set notices are in [`licenses/nerd-fonts/`](../licenses/nerd-fonts/) and ship in `dist/licenses/nerd-fonts/`.
 - **Axes:** `wght` `300–700` (default **`400` Regular**, `StrataMono-Regular`).
 - **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`, default), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.

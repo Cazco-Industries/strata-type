@@ -558,6 +558,8 @@ def build_one(name: str, layers_map: dict[str, list[str | None]]) -> str:
 
     # ── 8. Pure line / open-stroke glyphs (preserve crisp uniform strokes) ──
     layer_list = layers_map.get(name, [None] * len(c))
+    if len(layer_list) != len(c):
+        raise SystemExit(f"{name}: element count ({len(c)}) != layers.json ({len(layer_list)})")
     return wrap_layers([(layer, serialize_stroked(el)) for layer, el in zip(layer_list, c)])
 
 

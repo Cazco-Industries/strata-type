@@ -68,7 +68,7 @@ def font_output(source,dest,subset_name,face):
     font['head'].created=font['head'].modified=3406620153
     font.flavor=None;font.save(dest)
     font.flavor = 'woff2'
-    if face in ('sans', 'serif', 'mono'):
+    if face in ('sans', 'serif', 'mono', 'sans-rounded'):
         font.flavorData = WOFF2FlavorData(transformedTables=('glyf', 'loca', 'hmtx'))
     font.save(dest.with_suffix('.woff2'))
 

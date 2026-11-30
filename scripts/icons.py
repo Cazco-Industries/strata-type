@@ -107,7 +107,7 @@ def huge_svg(name):
 
 def build_icons(source,out):
     source=Path(source).expanduser().resolve()
-    paths=sorted(source.glob('*.svg'))
+    paths=sorted(source.glob('*.svg'),key=lambda p:p.stem)
     if not paths:raise ValueError('No candidate icons found')
     out.mkdir(parents=True,exist_ok=True)
     svgs=out/'svg';react=out/'react';svgs.mkdir(exist_ok=True);react.mkdir(exist_ok=True)
@@ -211,7 +211,7 @@ def _filled_svg_to_pathops(root):
 
 def build_filled_icons(source,out):
     source=Path(source).expanduser().resolve()
-    paths=sorted(source.glob('*.svg'))
+    paths=sorted(source.glob('*.svg'),key=lambda p:p.stem)
     if not paths:raise ValueError('No candidate filled icons found')
     out.mkdir(parents=True,exist_ok=True)
     svgs=out/'svg';react=out/'react';svgs.mkdir(exist_ok=True);react.mkdir(exist_ok=True)
