@@ -48,10 +48,10 @@ Strata Type uses an **annual 4-part version scheme** (`YY.minor.patch.build`), a
 
 All four faces share harmonized vertical metrics (`typoAsc ≈ 0.969`, `typoDesc ≈ −0.241`), aligned x-height/cap-height proportions, default tabular figures, and weather-first typography (`°`, `−`, `℉`, `℃`, fractions, arrows).
 
-Strata Mono uses coding ligatures by default. Use `font-variant-ligatures: no-contextual`
-or `font-feature-settings: "calt" 0` for literal METAR and TAF text. Enable
-`dlig` or `ss11` to restore coding ligatures with `calt` off. Enable `ss10`
-for text ligatures such as `fi`, `fl` and `Tl`.
+Strata Mono has coding ligatures on by default. For literal METAR and TAF text,
+use `font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
+With `calt` off, `dlig` or `ss11` turns the coding ligatures back on. `ss10`
+adds text ligatures such as `fi`, `fl` and `Tl`.
 
 ## Documents
 
@@ -90,22 +90,22 @@ make dist   CAND=r13-type
 make site   FORCE=1
 ```
 
-To package the Nerd Font Mono TTFs as well, download `FontPatcher.zip`
-from the release pinned in [`upstream.lock.json`](../upstream.lock.json).
-Use a Python interpreter with FontForge bindings, installed separately
-from the project's Python environment.
+To package the Nerd Font Mono TTFs too, download `FontPatcher.zip` from the
+Nerd Fonts release pinned in [`upstream.lock.json`](../upstream.lock.json),
+and point `FONTFORGE_PYTHON` at a Python with FontForge bindings (FontForge
+is not part of the project's uv environment).
 
 ```sh
 make nerd CAND=r13-type NERD_PATCHER_ZIP=/path/to/FontPatcher.zip FONTFORGE_PYTHON=/path/to/python3
 ```
 
-The same variables enable Nerd Font packaging in `make dist`. Without
-them, `make dist` rebuilds `dist/` without `dist/fonts/nerd/`, so release
-builds use `make nerd`. The release verifies the archive checksum before use.
+`make dist` with the same two variables does the same thing. Without them,
+`make dist` rebuilds `dist/` with no `dist/fonts/nerd/`, so use `make nerd`
+for release builds. The archive's checksum is checked before it is used.
 
 ## Licensing Summary
 
 - **Fonts (SIL OFL 1.1):** Zero upstream Reserved Font Names (`Inter`, `Source`, `Fira`) appear in any compiled binary `name` table. Bundled verbatim upstream licenses and copyright notices in `licenses/` and `dist/licenses/` must accompany every distribution.
-- **Strata Mono Nerd Font Mono** ships the Mono OFL notice, the Nerd Fonts MIT and OFL notices, and the licence of every bundled icon set (CC BY 4.0, MIT, Apache 2.0, OFL 1.1 and the Unlicense; see `GLYPH-SOURCES.md`). See [`dist/licenses/nerd-fonts/`](../dist/licenses/nerd-fonts/).
+- **Strata Mono Nerd Font Mono** ships the Mono OFL notice, the Nerd Fonts MIT and OFL notices, and the licence of every bundled icon set (CC BY 4.0, MIT, Apache 2.0, OFL 1.1 and the Unlicense; `GLYPH-SOURCES.md` maps each set to its licence), all in [`dist/licenses/nerd-fonts/`](../dist/licenses/nerd-fonts/).
 - **Icons (ISC & MIT):** Retain the Lucide ISC notice, verbatim Feather MIT notice, and Hugeicons Free Stroke Rounded MIT notice (`licenses/lucide-LICENSE`, `licenses/feather-LICENSE`, `licenses/hugeicons-free-LICENSE.md`, `dist/licenses/`, `dist/icons/licenses/`, and `candidates/r13-type/icons/LICENSES.md`).
 - **Proprietary references:** SF Pro, SF Rounded, New York, SF Symbols, Berkeley Mono, and Hugeicons Pro were never copied, traced, exported, or included as assets.

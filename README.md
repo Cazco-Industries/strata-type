@@ -180,13 +180,13 @@ Reference documentation for release **`27.1.0.0`** (`r13-type` fonts + `r15-refi
 
 ### Strata Mono
 
-Coding ligatures are on by default. Keep raw METARs and TAFs literal with
-`font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
-Use `dlig` or `ss11` to restore coding ligatures with `calt` off. The `ss10`
-text ligatures are opt-in.
+Coding ligatures are on by default. To keep raw METAR and TAF text literal,
+use `font-variant-ligatures: no-contextual` (or `font-feature-settings: "calt" 0`).
+With `calt` off, `dlig` or `ss11` turns the coding ligatures back on. Text
+ligatures (`ss10`) are opt-in.
 
-Install the full-coverage variable TTF or the five static TTFs in
-[`dist/fonts/desktop/`](dist/fonts/desktop/). The five static
-[Strata Mono Nerd Font Mono TTFs](dist/fonts/nerd/) add single-cell icons.
-The release includes the [Mono OFL notice](dist/licenses/mono-LICENSE)
-and [patcher and glyph-source notices](dist/licenses/nerd-fonts/).
+On desktop, install either the full-coverage variable TTF or the five static
+TTFs from [`dist/fonts/desktop/`](dist/fonts/desktop/). For terminal prompts,
+the five [Strata Mono Nerd Font Mono TTFs](dist/fonts/nerd/) add the Nerd Fonts
+icons, each one cell wide. Ship the [Mono OFL notice](dist/licenses/mono-LICENSE)
+and the [Nerd Fonts and icon-set notices](dist/licenses/nerd-fonts/) with them.

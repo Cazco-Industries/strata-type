@@ -3,7 +3,7 @@
 Technical and usage reference for the finalized **Strata** variable font family (`candidates/r13-type`, packaged in [`dist/fonts/`](../dist/fonts/) at annual version **`27.1.0.0`**).
 
 > [!NOTE]
-> **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding native `Regular (400)` default + raised superscripts + cell-fitted fractions on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Locally built, **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, and check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`). **Not yet wired into `strata-weather`** (requires a `DESIGN.md` update).
+> **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding a native `Regular (400)` default, default-on coding ligatures, raised superscripts, cell-fitted fractions, and desktop and Nerd Font Mono TTFs on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Locally built, **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, and check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`). **Not yet wired into `strata-weather`** (requires a `DESIGN.md` update).
 
 ---
 
@@ -109,17 +109,17 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
 - **Temperature unit shaping (`ccmp`, default ON):**
   - `℉` (`U+2109`) and `℃` (`U+2103`) decompose in the first `ccmp` lookup into the exact two-cell pair `°F` / `°C`, rendering pixel-identical to typed `°F`/`°C` regardless of ligature settings.
   - Standalone `uni2109`/`uni2103` glyphs remain in the `cmap` and fit cleanly inside one `1217`-unit cell for unshaped text environments.
-- **Coding ligatures are on by default** through `calt` (`===`, `!==`, `=>`, `<=`, `>=`, `->`, `www` and others).
-  - For literal METAR and TAF text, set `font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
-  - When `calt` is off, enable either `dlig` or `ss11` (Operator ligatures) to restore the coding ligatures.
-  - Text ligatures such as `fi`, `fl` and `Tl` are opt-in through `ss10`.
-- **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) contains `StrataMono[wght].ttf` and five static weights from Light to Bold. Choose the variable font or the static set.
-- **Nerd Font Mono TTFs:** [`dist/fonts/nerd/`](../dist/fonts/nerd/) contains the five matching static weights with single-cell icons under the family StrataMono Nerd Font Mono. The Strata outlines are covered by the [Mono OFL notice](../licenses/mono-LICENSE). The [patcher and glyph-source notices](../licenses/nerd-fonts/) are also included under `dist/licenses/nerd-fonts/`.
+- **Coding ligatures are on by default** through `calt`, as in Fira Code (`===`, `!==`, `=>`, `<=`, `>=`, `->`, `www` and others). Every ligature still takes one cell per character, so columns stay aligned.
+  - To keep raw METAR, TAF and forecast-discussion text literal, set `font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
+  - Apps that switch `calt` off can turn the coding ligatures back on with `dlig` or `ss11` (`Operator ligatures`).
+  - Text ligatures (`fi`, `fl`, `Tl` and others) are opt-in through `ss10`.
+- **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) holds the full-coverage variable font `StrataMono[wght].ttf` and five static weights, Light (`300`) to Bold (`700`). Install one or the other, not both, so apps see a single `Strata Mono` family.
+- **Nerd Font Mono TTFs:** [`dist/fonts/nerd/`](../dist/fonts/nerd/) holds the same five weights as `StrataMono Nerd Font Mono`, with the Nerd Fonts 3.5.1 icon sets added for terminal prompts and editors. Each icon is one cell wide, and the Strata glyphs and shaping are unchanged. The Strata outlines are under the [Mono OFL notice](../licenses/mono-LICENSE); the Nerd Fonts and icon-set notices are in [`licenses/nerd-fonts/`](../licenses/nerd-fonts/) and ship in `dist/licenses/nerd-fonts/`.
 - **Axes:** `wght` `300–700` (default **`400` Regular**, `StrataMono-Regular`).
 - **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`, default), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.
 - **OpenType features:**
   - **Default / automatic:** `ccmp` (includes `℉`/`℃` decomposition), `calt` (coding ligatures and contextual forms), `locl`
-  - **Explicit coding ligatures with `calt` off:** `dlig` and `ss11` (`Operator ligatures`)
+  - **Coding ligatures when `calt` is off:** `dlig` and `ss11` (`Operator ligatures`)
   - **Figures & math:** `tnum` (default), `onum`, `zero`, `frac`, `numr`, `dnom`, `sups`, `subs`, `sinf`, `ordn`
   - **Stylistic sets (`ss01`–`ss11`):**
     - `ss01` Sans-serif lowercase `r` · `ss02` Horizontal-bar `<=`/`>=` · `ss03` Et ampersand and joined `&&`
@@ -211,18 +211,18 @@ code, pre {
   font-family: var(--font-mono);
 }
 
-/* Keep raw METAR and TAF operator text literal. */
+/* Raw METAR, TAF and forecast-discussion text: no coding ligatures. */
 pre.weather-report {
   font-variant-ligatures: no-contextual;
   /* Equivalent: font-feature-settings: "calt" 0; */
 }
 
-/* Restore coding ligatures when contextual alternates are disabled. */
+/* Coding ligatures with contextual alternates off. */
 code.coding-ligatures {
   font-feature-settings: "calt" 0, "ss11" 1;
 }
 
-/* Enable the optional text ligatures. */
+/* Optional text ligatures (fi, fl, Tl). */
 code.text-ligatures {
   font-feature-settings: "ss10" 1;
 }
