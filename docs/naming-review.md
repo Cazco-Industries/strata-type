@@ -98,7 +98,7 @@ All 71 filenames in `candidates/r12-type/icons/` match `[a-z][a-z0-9-]*` with ze
 - **Acronym casing (`UvIndexIcon`):** `scripts/icons.py` generates `UvIndexIcon` (matching modern TS libraries like Lucide) rather than `UVIndexIcon`.
 - **5-tier alert hierarchy:** `alert` (rounded square), `alert-advisory` (circle — visually close to `info`), `alert-watch` (diamond), `alert-warning` (triangle), `alert-emergency` (siren).
 - **Directional & overflow extensibility:** `chevron-{up,down,left,right}` is a complete 4-way set; `back` (`←`) and `more` (`⋯`) are clear, with `arrow-*` and `more-vertical` reserved if expanded later.
-- **Icon font (`StrataIcons.woff2`):** Compiled glyph names are positional (`i0`–`i70`) and PUA codepoints (`U+E000`–`U+E046`) shift alphabetically whenever icons are added. Treat SVG/React TSX as primary; pin an append-only codepoint registry if `StrataIcons.woff2` ever becomes a direct consumer API.
+- **Icon font (`StrataIcons.woff2`):** Compiled glyph names are positional (`i0`–`i89`) and PUA codepoints (`U+E000`–`U+E059`) follow icon names alphabetically, so they shift whenever icons are added. Treat SVG/React TSX as primary; pin an append-only codepoint registry if `StrataIcons.woff2` ever becomes a direct consumer API.
 
 ---
 
