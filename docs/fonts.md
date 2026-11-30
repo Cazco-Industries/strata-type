@@ -118,12 +118,12 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
 - **Axes:** `wght` `300–700` (default **`400` Regular**, `StrataMono-Regular`).
 - **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`, default), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.
 - **OpenType features:**
-  - **Default / automatic:** `ccmp` (includes `℉`/`℃` decomposition), `calt` (contextual positioning), `locl`
+  - **Default / automatic:** `ccmp` (includes `℉`/`℃` decomposition), `calt` (coding ligatures and contextual forms), `locl`
   - **Explicit coding ligatures with `calt` off:** `dlig` and `ss11` (`Operator ligatures`)
   - **Figures & math:** `tnum` (default), `onum`, `zero`, `frac`, `numr`, `dnom`, `sups`, `subs`, `sinf`, `ordn`
   - **Stylistic sets (`ss01`–`ss11`):**
     - `ss01` Sans-serif lowercase `r` · `ss02` Horizontal-bar `<=`/`>=` · `ss03` Et ampersand and joined `&&`
-    - `ss04` Lightweight `$` · `ss05` Open `@` · `ss06` Thin `` · `ss07` Regex matching operator
+    - `ss04` Lightweight `$` · `ss05` Open `@` · `ss06` Thin `\` · `ss07` Regex matching operator
     - `ss08` Gaps in `==`/`===` · `ss09` Restore `<<=`/`>>=`/`||=`/`|=` arrows · `ss10` `Tl`/`Fl`/`fi`/`fj`/`fl`/`ft` ligatures
     - `ss11` Operator ligatures
   - **Character variants (`cv01`–`cv32`):** All 32 variants carry accurate `cvParameters` UI labels (`cv01` Single-story `a`, `cv02` Single-story `g`, `cv03`–`cv06` lowercase `i`, `cv07`–`cv10` lowercase `l`, `cv11`–`cv13` zero styles, `cv14` Flat-top `3`, `cv15`–`cv16` asterisks, `cv17` Top-aligned `~`, `cv18` Filled-dot `%`, `cv19`–`cv28`/`cv32` operator alternates, `cv29` Round curly braces, `cv30` Tall vertical bar, `cv31` Round parentheses).

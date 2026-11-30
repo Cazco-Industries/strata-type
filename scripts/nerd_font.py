@@ -53,12 +53,11 @@ def add_symbols(base, patched):
         subtables.append(buildCmapSubTable(cmap | added, 12, 3, 10))
     base['OS/2'].recalcUnicodeRanges(base)
 
-    # The terminal build uses a single cell even for the source's zero-width glyphs.
-    for name, (advance, lsb) in metrics.metrics.items():
-        if advance == 0:
-            metrics[name] = (1217, lsb)
-        elif advance != 1217:
-            raise ValueError(f'Expected a single-cell advance for {name}, got {advance}')
+    # Combining marks, zero-width space and BOM keep their zero advance, as in
+    # the desktop statics; every other glyph, symbols included, is one cell.
+    for name, (advance, _) in metrics.metrics.items():
+        if advance not in (0, 1217):
+            raise ValueError(f'Expected a single-cell or zero advance for {name}, got {advance}')
 
 
 def patch_desktop(static_fonts, out, archive, fontforge_python, version):

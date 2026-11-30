@@ -99,12 +99,13 @@ from the project's Python environment.
 make nerd CAND=r13-type NERD_PATCHER_ZIP=/path/to/FontPatcher.zip FONTFORGE_PYTHON=/path/to/python3
 ```
 
-The same variables enable Nerd Font packaging in `make dist`. The
-release verifies the archive checksum before use.
+The same variables enable Nerd Font packaging in `make dist`. Without
+them, `make dist` rebuilds `dist/` without `dist/fonts/nerd/`, so release
+builds use `make nerd`. The release verifies the archive checksum before use.
 
 ## Licensing Summary
 
 - **Fonts (SIL OFL 1.1):** Zero upstream Reserved Font Names (`Inter`, `Source`, `Fira`) appear in any compiled binary `name` table. Bundled verbatim upstream licenses and copyright notices in `licenses/` and `dist/licenses/` must accompany every distribution.
-- **Strata Mono Nerd Font Mono** ships the Mono OFL notice, the patcher’s MIT notice, and the glyph-source licences included in the archive. See [`dist/licenses/nerd-fonts/`](../dist/licenses/nerd-fonts/).
+- **Strata Mono Nerd Font Mono** ships the Mono OFL notice, the Nerd Fonts MIT and OFL notices, and the licence of every bundled icon set (CC BY 4.0, MIT, Apache 2.0, OFL 1.1 and the Unlicense; see `GLYPH-SOURCES.md`). See [`dist/licenses/nerd-fonts/`](../dist/licenses/nerd-fonts/).
 - **Icons (ISC & MIT):** Retain the Lucide ISC notice, verbatim Feather MIT notice, and Hugeicons Free Stroke Rounded MIT notice (`licenses/lucide-LICENSE`, `licenses/feather-LICENSE`, `licenses/hugeicons-free-LICENSE.md`, `dist/licenses/`, `dist/icons/licenses/`, and `candidates/r13-type/icons/LICENSES.md`).
 - **Proprietary references:** SF Pro, SF Rounded, New York, SF Symbols, Berkeley Mono, and Hugeicons Pro were never copied, traced, exported, or included as assets.
