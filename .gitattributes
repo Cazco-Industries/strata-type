@@ -1,0 +1,4 @@
+# release.json records the sha256 of every file under dist/, and the licence
+# texts ship verbatim. Keep their bytes exact on every platform.
+dist/** -text
+licenses/** -text

@@ -1,3 +1,3 @@
 // ISC and MIT notices accompany this component set.
 import type { SVGProps } from "react";
-export function DeleteIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.875} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d="M3.75 6.75 H20.25 M6 6.75 L7 20.25 Q7.1 21.25 8.25 21.25 H15.75 Q16.9 21.25 17 20.25 L18 6.75 M9 6.75 V3 H15 V6.75 M10 11 V17 M14 11 V17" /></svg>; }
+export function DeleteIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.875} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d="M3.5 6.5 H20.5 M5.5 6.5 V19 A2 2 0 0 0 7.5 21 H16.5 A2 2 0 0 0 18.5 19 V6.5 M9 6.5 V4 A1 1 0 0 1 10 3 H14 A1 1 0 0 1 15 4 V6.5 M10 11 V17 M14 11 V17" /></svg>; }

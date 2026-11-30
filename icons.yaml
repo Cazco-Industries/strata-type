@@ -1,0 +1,23 @@
+product: Strata Weather — weather forecast, radar, alerts, and conditions app across mobile, tablet, desktop, and web
+personality: [calm, precise, legible]
+sizes: [16, 20, 24, 32]
+dir: icons
+avoid:
+  - 3D perspective, shading, or drop shadows
+  - inconsistent stroke widths
+  - closed-outline lightning bolts or tiny details that clog at 16px
+
+# Locked Strata Icons DNA (24-unit grid, 1.875 round stroke).
+dna:
+  style: outline
+  stroke: 1.875
+  grid: 24
+  padding: 1
+  keylines: { circle: 20, square: 18, portrait: [16, 20], landscape: [20, 16] }
+  corners: { family: circular, radius: { large: 2, small: 1 }, largeThreshold: 8 }
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: medium  # composite weather icons (day/night + precip) need up to ~9 strokes
+  minGap: 1.5     # 1.5 grid units = 1.0 CSS px clearance at 16px
+  badge: { position: bottom-right, size: 8, gap: 1.5 }

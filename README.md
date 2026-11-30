@@ -80,8 +80,9 @@ render audit. No system font supplies missing candidate glyphs. Metrics are
 measured, not harmonized.
 
 `make checks` measures the shaped outline ink width (not advance width) of
-`104°F`, `72°`, `18:30` and `−3°` at 96 px, weight 400 and automatic optical
-size, with a 1% Regular/Rounded limit. It also checks direct cmap and default
+10 weather-telemetry strings (`104°F`, `72°`, `18:30`, `−3°`, `½–¾`, `1⁄2 in`,
+`12 mph ↗`, `38°53′N 77°02″W`, `2.4 m/s²`, and `↑3° ↓2°`) at 96 px, weight 400
+and automatic optical size, with a 1% Regular/Rounded limit. It also checks direct cmap and default
 shaped figure advances at named instances and axis min/default/max combinations:
 Sans, Rounded and Mono must be tabular; Serif is informational. A candidate
 without Rounded reports that comparison as not applicable. Checks fail their
@@ -154,9 +155,10 @@ use proportional figures for every label; hourly rows remain tabular.
 
 ## Specimen site
 
-`make site` writes `site/index.html` (ignored), which opens from disk in any
-browser. It shows the newest `build/r<N>-type` plus `lumen-146`, `quartz-571`
-and `baseline`, and the icon sets in `~/strata-ml/type-climb-work/r<N>-icons`.
+`make site` writes `site/index.html` and the Weather Iconography Guide `site/symbols.html` (both ignored), which open from disk in any
+browser. `site/index.html` shows the newest `build/r<N>-type` plus `lumen-146`, `quartz-571`
+and `baseline`, and the icon sets in `~/strata-ml/type-climb-work/r<N>-icons`; `site/symbols.html`
+presents all 90 Strata Icons across Filled Color, Filled Mono, Outline Color, and Outline Mono modes.
 It only regenerates when a source changes, judged by the content hash of every
 font and SVG (`FORCE=1` forces it). A build or icon set with a missing face, or
 with any file or its directory touched in the last 3 minutes, keeps the previous
@@ -169,9 +171,23 @@ waits for the window to end, and a run with under 14 GiB free on `/` is skipped.
 
 ## Documentation
 
-Reference documentation for release **`27.0.0.0`** (`r12-type` fonts + `r15-icons` library, packaged in [`dist/`](dist/)) lives under `docs/`:
+Reference documentation for release **`27.1.0.0`** (`r13-type` fonts + `r15-refined` 90-icon outline & filled library, packaged in [`dist/`](dist/)) lives under `docs/`:
 
-- [docs/README.md](docs/README.md) — Release `27.0.0.0` overview, annual versioning scheme (`27.xx.xx.xx`), rebuild commands, and license summary.
+- [docs/README.md](docs/README.md) — Release `27.1.0.0` overview, annual versioning scheme (`27.xx.xx.xx`), rebuild commands, and license summary.
 - [docs/fonts.md](docs/fonts.md) — Font system reference (`Strata Sans`, `Strata Sans Rounded`, `Strata Serif`, `Strata Mono`).
-- [docs/icons.md](docs/icons.md) — Icon library specification and complete 71-icon catalog (`Strata Icons`, `r15-icons`).
-- [docs/naming-review.md](docs/naming-review.md) — Audit of font names, OpenType metadata (`name`/`fvar`/`STAT`), feature labels, all 71 icon names, and `data-layer` tokens.
+- [docs/icons.md](docs/icons.md) — Icon library specification and complete 90-icon catalog (`Strata Icons`, `r15-refined`).
+- [docs/naming-review.md](docs/naming-review.md) — Audit of font names, OpenType metadata (`name`/`fvar`/`STAT`), feature labels, icon names, and `data-layer` tokens.
+
+### Strata Mono
+
+Coding ligatures are on by default. To keep raw METAR and TAF text literal,
+use `font-variant-ligatures: no-contextual` (or `font-feature-settings: "calt" 0`).
+With `calt` off, `dlig` or `ss11` turns the coding ligatures back on. Text
+ligatures (`ss10`) are opt-in.
+
+On desktop, install the five static TTFs (`Strata Mono`), the full-coverage
+variable TTF (`Strata Mono Variable`), or both, from
+[`dist/fonts/desktop/`](dist/fonts/desktop/). For terminal prompts,
+the five [Strata Mono Nerd Font Mono TTFs](dist/fonts/nerd/) add the Nerd Fonts
+icons, each one cell wide. Ship the [Mono OFL notice](dist/licenses/mono-LICENSE)
+and the [Nerd Fonts and icon-set notices](dist/licenses/nerd-fonts/) with them.

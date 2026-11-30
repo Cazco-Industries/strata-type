@@ -32,11 +32,12 @@
   --ok: #1b7340;
   --bad: #b3261e;
   --flag: #c2410c;
-  --t-sun: #d08400;
+  --t-sun: #b86e00;
+  --t-moon: #5b4bc4;
   --t-rain: #2563d6;
-  --t-ice: #4f9fd8;
-  --t-bolt: #b89500;
-  --t-wind: #79808a;
+  --t-ice: #0284c7;
+  --t-bolt: #9a6f00;
+  --t-wind: #626973;
   --t-heat: #d23c22;
   --ov-a: #d1352b;
   --ov-b: #1a66d1;
@@ -53,7 +54,7 @@
     --bg: #0e1013; --panel: #161a1f; --panel-2: #1e2329; --ink: #eceef1; --ink-2: #b6bbc3; --ink-3: #8d939c;
     --line: #2a2f36; --line-2: #3b424b; --accent: #88a9ff; --accent-soft: #1c2847; --on-accent: #0b0e14;
     --warn: #f2b36b; --warn-soft: #2d2313; --ok: #62d396; --bad: #ff8a80; --flag: #ff9a5c;
-    --t-sun: #ffb21f; --t-rain: #5e9cff; --t-ice: #9fd3ff; --t-bolt: #ffe04a; --t-wind: #9aa1ab; --t-heat: #ff6b4f;
+    --t-sun: #ffb21f; --t-moon: #b4a7ff; --t-rain: #5e9cff; --t-ice: #9fd3ff; --t-bolt: #ffe04a; --t-wind: #9aa1ab; --t-heat: #ff6b4f;
     --ov-a: #ff6b5e; --ov-b: #58a0ff; --ov-blend: screen; --shadow: 0 14px 40px rgba(0, 0, 0, .5);
   }
 }
@@ -62,7 +63,7 @@
   --bg: #0e1013; --panel: #161a1f; --panel-2: #1e2329; --ink: #eceef1; --ink-2: #b6bbc3; --ink-3: #8d939c;
   --line: #2a2f36; --line-2: #3b424b; --accent: #88a9ff; --accent-soft: #1c2847; --on-accent: #0b0e14;
   --warn: #f2b36b; --warn-soft: #2d2313; --ok: #62d396; --bad: #ff8a80; --flag: #ff9a5c;
-  --t-sun: #ffb21f; --t-rain: #5e9cff; --t-ice: #9fd3ff; --t-bolt: #ffe04a; --t-wind: #9aa1ab; --t-heat: #ff6b4f;
+  --t-sun: #ffb21f; --t-moon: #b4a7ff; --t-rain: #5e9cff; --t-ice: #9fd3ff; --t-bolt: #ffe04a; --t-wind: #9aa1ab; --t-heat: #ff6b4f;
   --ov-a: #ff6b5e; --ov-b: #58a0ff; --ov-blend: screen; --shadow: 0 14px 40px rgba(0, 0, 0, .5);
 }
 @media (min-width: 760px) { :root { --gutter: 32px; } }
@@ -194,7 +195,7 @@ details.meta dd { margin: 0; overflow-wrap: anywhere; }
 .code-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line);
   font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
 .code pre { margin: 0; padding: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre; tab-size: 2; cursor: pointer; }
-.code pre.nolig { font-variant-ligatures: none; }
+.code pre.nolig { font-variant-ligatures: no-contextual; }
 .rpair .line { grid-template-columns: 132px minmax(0, 1fr) auto; }
 .rpair .txt { line-height: 1.05; }
 
@@ -231,7 +232,8 @@ details.chars > summary { cursor: pointer; font-size: 13px; font-weight: 600; co
 .tint [data-layer="bolt"] { color: var(--t-bolt); stroke: var(--t-bolt); }
 .tint [data-layer="wind"], .tint [data-layer="fog"] { color: var(--t-wind); stroke: var(--t-wind); }
 .tint [data-layer="heat"] { color: var(--t-heat); stroke: var(--t-heat); }
-.tint [data-layer="cloud"], .tint [data-layer="moon"] { color: var(--ink); stroke: var(--ink); }
+.tint [data-layer="cloud"] { color: var(--ink); stroke: var(--ink); }
+.tint [data-layer="moon"] { color: var(--t-moon); stroke: var(--t-moon); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-3); }
 .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: var(--c); vertical-align: 0; }
 .strip .line { grid-template-columns: 132px minmax(0, 1fr) auto; }
@@ -343,6 +345,8 @@ footer { padding: 30px 0 60px; font-size: 12px; color: var(--ink-3); }
       <li><a href="#serif">Serif</a></li>
       <li><a href="#mono">Mono</a></li>
       <li><a href="#icons">Icons</a></li>
+      <li><a href="symbols.html">Symbols Guide</a></li>
+      <li><a href="review.html">Icon Review</a></li>
       <li><a href="#compare">Compare</a></li>
       <li><a href="#diagnostics">Font check</a></li>
     </ul></nav>
@@ -802,14 +806,13 @@ footer { padding: 30px 0 60px; font-size: 12px; color: var(--ink-3); }
         const pre = h('pre', { dataset: { flag: '1' }, text });
         const lig = h('input', { type: 'checkbox', checked: st.lig });
         pre._flag = () => typeCtx(key, { kind: 'line', target: label + ' sample, ligatures ' + (st.lig ? 'on' : 'off'), size: 14 });
-        const ligNames = f.gsub.filter(g => g.tag === 'calt' || g.tag === 'liga' || g.tag === 'dlig').map(g => g.tag);
         lig.addEventListener('change', () => { st.lig = lig.checked; codeBlocks.forEach(c => c.sync()); });
         const block = h('div', { class: 'code' }, h('div', { class: 'code-top' }, h('span', { text: label + ' · 14 px' }),
-          h('label', { class: 'inline' }, lig, 'Ligatures on (' + (ligNames.join(' + ') || 'none in font') + ')')), pre);
+          h('label', { class: 'inline' }, lig, 'Use coding ligatures')), pre);
         block.sync = () => {
           lig.checked = st.lig;
           pre.classList.toggle('nolig', !st.lig);
-          pre.style.fontFeatureSettings = featureCss(f, st.feats, st.lig ? null : ['calt', 'liga', 'dlig']);
+          pre.style.fontFeatureSettings = featureCss(f, st.feats, st.lig ? null : ['calt', 'liga', 'dlig', 'ss10', 'ss11']);
         };
         codeBlocks.push(block);
         spec.append(block);
@@ -870,7 +873,7 @@ footer { padding: 30px 0 60px; font-size: 12px; color: var(--ink-3); }
   }
 
   // ---------------------------------------------------------------- icons
-  const LAYER_COLORS = [['sun', '--t-sun'], ['rain', '--t-rain'], ['snow / ice', '--t-ice'], ['bolt', '--t-bolt'], ['wind / fog', '--t-wind'], ['heat', '--t-heat'], ['cloud / moon', '--ink']];
+  const LAYER_COLORS = [['sun', '--t-sun'], ['moon', '--t-moon'], ['rain', '--t-rain'], ['snow / ice', '--t-ice'], ['bolt', '--t-bolt'], ['wind / fog', '--t-wind'], ['heat', '--t-heat'], ['cloud', '--ink']];
 
   function renderIcons() {
     const sec = $('#icons');

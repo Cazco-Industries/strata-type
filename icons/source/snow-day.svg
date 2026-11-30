@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="hexagonal snowflake arms sit at exact 60° and 120° symmetry" data-waive-off-grid="60° trigonometric snowflake endpoints and centered 0.1-unit sun-dot rays cannot land on the 0.5 grid" data-waive-detail-budget="composite sun (4 owner-locked rays) + cloud + steady 2-flake snow pair requires 12 stroke pieces">
+  <path d="M6.667 11.087 A3.15 3.15 0 1 1 11.530 7.444"/>
+  <path d="M1.95 8.60 H2.05 M3.65 4.18 H3.75 M7.86 2.04 H7.96 M12.43 3.26 H12.53"/>
+  <path d="M9.841 12.5 H19.01 C20.684 12.5 22.0 11.587 22.0 10.413 C22.0 9.369 20.884 8.509 19.409 8.378 C18.811 7.205 17.416 6.5 15.622 6.5 C13.309 6.5 11.635 7.648 11.436 9.109 C10.997 8.769 10.359 8.587 9.642 8.587 C8.286 8.587 7.25 9.422 7.25 10.543 C7.25 11.665 8.406 12.5 9.841 12.5 Z"/>
+  <path d="M5.600 18.750 H10.900 M6.925 16.455 L9.575 21.045 M6.925 21.045 L9.575 16.455 M15.100 18.750 H20.400 M16.425 16.455 L19.075 21.045 M16.425 21.045 L19.075 16.455"/>
+</svg>

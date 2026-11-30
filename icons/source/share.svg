@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="share branches symmetrically connect the 3-node layout at 38.5°" data-waive-off-grid="quarter-grid node centers and exact circle-rim branch intersections fit keylines">
+  <circle cx="16" cy="5.25" r="2.75"/>
+  <circle cx="7.5" cy="12" r="2.75"/>
+  <circle cx="16" cy="18.75" r="2.75"/>
+  <path d="M9.653 10.29 L13.847 6.96 M9.653 13.71 L13.847 17.04"/>
+</svg>

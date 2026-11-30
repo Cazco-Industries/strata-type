@@ -1,9 +1,10 @@
 CAND ?= baseline
 SUBSET ?= core
 REFS ?= 0
+FONTFORGE_PYTHON ?= python3
 PY := .venv/bin/python
 GUARD := $(PY) -I scripts/resource_guard.py --
-.PHONY: setup fetch prepare inventory build gate render checks verify dist site site-agent-install site-agent-uninstall
+.PHONY: setup fetch prepare inventory build gate render checks verify dist nerd site site-agent-install site-agent-uninstall
 setup:
 	uv sync --frozen
 	$(PY) -I -m playwright install chromium webkit
@@ -24,7 +25,10 @@ checks:
 verify:
 	$(GUARD) $(PY) -I scripts/run.py verify
 dist:
-	$(PY) -I scripts/release.py --cand "$(CAND)" $(if $(ICONS_DIR),--icons-dir "$(ICONS_DIR)",)
+	$(PY) -I scripts/release.py --cand "$(CAND)" $(if $(ICONS_DIR),--icons-dir "$(ICONS_DIR)",) $(if $(NERD_PATCHER_ZIP),--nerd-patcher-zip "$(NERD_PATCHER_ZIP)" --fontforge-python "$(FONTFORGE_PYTHON)",)
+nerd:
+	@test -n "$(NERD_PATCHER_ZIP)" || { echo "Set NERD_PATCHER_ZIP to the locked FontPatcher.zip"; exit 1; }
+	$(MAKE) dist
 # Owner specimen site (opens from disk). FORCE=1 regenerates even if nothing changed.
 site:
 	$(PY) -I scripts/site.py $(if $(FORCE),--force,)

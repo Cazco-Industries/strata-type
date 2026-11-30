@@ -8,9 +8,31 @@ import sys
 import tempfile
 import time
 from fontTools import subset
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables import ttProgram
+from fontTools.ttLib.woff2 import WOFF2FlavorData
 from common import checkpoint, ROOT, ALL_FACES, CORE, candidate_faces, candidate, digest, dump, rename_binary, release_version
-from icons import build_icons
+from icons import build_icons, build_filled_icons
+
+
+def add_smart_dropout(font):
+    """Enable standard unhinted TrueType smart dropout control (prep + gasp)
+    and refresh OS/2 xAvgCharWidth without adding glyph-level hinting."""
+    if 'glyf' in font:
+        if 'prep' not in font:
+            prep = newTable('prep')
+            prep.program = ttProgram.Program()
+            prep.program.fromBytecode(b'\xb8\x01\xff\x85\xb0\x04\x8d')
+            font['prep'] = prep
+        gasp = newTable('gasp')
+        gasp.version = 1
+        gasp.gaspRange = {0xFFFF: 0x000F}
+        font['gasp'] = gasp
+        if 'maxp' in font:
+            font['maxp'].maxStackElements = max(getattr(font['maxp'], 'maxStackElements', 0), 1)
+            font['maxp'].maxSizeOfInstructions = max(getattr(font['maxp'], 'maxSizeOfInstructions', 0), 7)
+    if 'OS/2' in font and 'hmtx' in font:
+        font['OS/2'].recalcAvgCharWidth(font)
 
 
 def compile_face(face,source,out):
@@ -31,19 +53,24 @@ def compile_face(face,source,out):
     with log.open('w') as stream:
         subprocess.run([sys.executable,'-I','-m','fontmake','-m',str(designspaces[0]),'-o','variable','--output-path',str(out),'--keep-overlaps','--no-autohint','--verbose','WARNING'],cwd=source,stdout=stream,stderr=subprocess.STDOUT,check=True)
     font=TTFont(out,recalcTimestamp=False)
-    rename_binary(font,ALL_FACES[face]);font['head'].created=font['head'].modified=3406620153
+    rename_binary(font,ALL_FACES[face]);add_smart_dropout(font);font['head'].created=font['head'].modified=3406620153
     font.save(out)
     return out
 
 
-def font_output(source,dest,subset_name):
+def font_output(source,dest,subset_name,face):
     font=TTFont(source,recalcTimestamp=False)
     if subset_name=='core':
-        options=subset.Options();options.layout_features=['*'];options.name_IDs=['*'];options.name_legacy=True;options.name_languages=['*'];options.notdef_outline=True;options.recommended_glyphs=True;options.glyph_names=True
+        options=subset.Options();options.layout_features=['*'];options.name_IDs=['*'];options.name_legacy=True;options.name_languages=['*'];options.notdef_outline=True;options.glyph_names=True
+        options.recommended_glyphs = face != 'mono'
         sub=subset.Subsetter(options);sub.populate(unicodes=CORE);sub.subset(font)
+    add_smart_dropout(font)
     font['head'].created=font['head'].modified=3406620153
     font.flavor=None;font.save(dest)
-    font.flavor='woff2';font.save(dest.with_suffix('.woff2'))
+    font.flavor = 'woff2'
+    if face in ('sans', 'serif', 'mono', 'sans-rounded'):
+        font.flavorData = WOFF2FlavorData(transformedTables=('glyf', 'loca', 'hmtx'))
+    font.save(dest.with_suffix('.woff2'))
 
 
 def build(cand,subset_name,icons_dir=None):
@@ -66,7 +93,7 @@ def build(cand,subset_name,icons_dir=None):
             compile_face(face,source,cached)
             dump(ready,{'sha256':digest(cached)})
         target=out/f'{family.replace(" ","")}.ttf'
-        font_output(cached,target,subset_name)
+        font_output(cached,target,subset_name,face)
         report['faces'][face]={'source_sha256':digest(source),'cache_hit':hit,'full_ttf':str(cached.relative_to(ROOT)),'seconds':round(time.monotonic()-before,3),'ttf':target.name,'woff2':target.with_suffix('.woff2').name,'ttf_sha256':digest(target),'woff2_sha256':digest(target.with_suffix('.woff2'))}
         print(f'{face}: {report["faces"][face]["seconds"]:.3f}s (cached={hit})',flush=True)
     source=Path(icons_dir).expanduser().resolve() if icons_dir else path/'icons'
@@ -75,6 +102,10 @@ def build(cand,subset_name,icons_dir=None):
     report['icons']=build_icons(source,out/'icons')
     report['icons']['external']=bool(icons_dir)
     report['icons']['source']=str(source)
+    filled_source=path/'icons-filled'
+    if not icons_dir and filled_source.is_dir():
+        report['icons_filled']=build_filled_icons(filled_source,out/'icons/filled')
+        report['icons_filled']['source']=str(filled_source)
     notices=out/'licenses';shutil.copytree(ROOT/'licenses',notices,dirs_exist_ok=True)
     for face,family in faces.items():
         for filename in ['COPYRIGHT.txt','OFL.txt']:

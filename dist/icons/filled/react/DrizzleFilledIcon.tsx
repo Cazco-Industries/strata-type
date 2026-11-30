@@ -1,0 +1,3 @@
+// ISC and MIT notices accompany this component set.
+import type { SVGProps } from "react";
+export function DrizzleFilledIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><g data-layer="cloud"><path d="M6 11 H17.5 C19.6 11 21.25 9.63 21.25 7.87 C21.25 6.304 19.85 5.013 18 4.817 C17.25 3.057 15.5 2 13.25 2 C10.35 2 8.25 3.722 8 5.913 C7.45 5.404 6.65 5.13 5.75 5.13 C4.05 5.13 2.75 6.383 2.75 8.065 C2.75 9.748 4.2 11 6 11 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.875" strokeLinecap="round" strokeLinejoin="round" /></g><g data-layer="rain"><path d="M8 15.5 L7 18.5 M17 18 L16 21" fill="none" stroke="currentColor" strokeWidth="1.875" strokeLinecap="round" strokeLinejoin="round" /></g></svg>; }

@@ -1,0 +1,3 @@
+// ISC and MIT notices accompany this component set.
+import type { SVGProps } from "react";
+export function LayersFilledIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M12.447 3.724 L19.211 7.106 A1 1 0 0 1 19.211 8.894 L12.447 12.276 A1 1 0 0 1 11.553 12.276 L4.789 8.894 A1 1 0 0 1 4.789 7.106 L11.553 3.724 A1 1 0 0 1 12.447 3.724 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.875" strokeLinecap="round" strokeLinejoin="round" /><path d="M3 12.5 L11.553 16.776 A1 1 0 0 0 12.447 16.776 L21 12.5 M3 16.5 L11.553 20.776 A1 1 0 0 0 12.447 20.776 L21 16.5" fill="none" stroke="currentColor" strokeWidth="1.875" strokeLinecap="round" strokeLinejoin="round" /></svg>; }

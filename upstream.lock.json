@@ -62,5 +62,14 @@
       "target": "StrataMonoUpstream.ttf",
       "purpose": "render-only open-font control; unmodified upstream binary"
     }
+  ],
+  "optionalArtifacts": [
+    {
+      "id": "nerd-fonts-patcher",
+      "version": "3.5.1",
+      "url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FontPatcher.zip",
+      "sha256": "42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a",
+      "purpose": "complete single-cell symbols for Strata Mono Nerd Font Mono"
+    }
   ]
 }

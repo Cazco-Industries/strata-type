@@ -9,7 +9,10 @@ from fontTools.pens.boundsPen import BoundsPen
 from common import ROOT, checkpoint, dump
 from gate import checked_build
 
-STRINGS = ['104°F', '72°', '18:30', '−3°']
+STRINGS = [
+    '104°F', '72°', '18:30', '−3°', '½–¾', '1⁄2 in', '12 mph ↗',
+    '38°53′N 77°02″W', '2.4 m/s²', '↑3° ↓2°',
+]
 
 
 def locations(tt):

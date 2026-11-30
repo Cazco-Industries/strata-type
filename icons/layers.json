@@ -1,0 +1,230 @@
+{
+  "air-quality": [
+    "wind"
+  ],
+  "black-ice": [
+    null,
+    "ice"
+  ],
+  "blizzard": [
+    "wind",
+    "snow"
+  ],
+  "clear-day": [
+    "sun",
+    "sun"
+  ],
+  "clear-night": [
+    "moon"
+  ],
+  "cloudy": [
+    "cloud"
+  ],
+  "cloudy-windy": [
+    "cloud",
+    "wind"
+  ],
+  "cold": [
+    null,
+    "snow"
+  ],
+  "dew-point": [
+    "rain",
+    "heat"
+  ],
+  "drizzle": [
+    "cloud",
+    "rain"
+  ],
+  "dust": [
+    "wind",
+    "fog"
+  ],
+  "flood": [
+    null,
+    "rain"
+  ],
+  "fog": [
+    "cloud",
+    "fog"
+  ],
+  "freezing-fog": [
+    "fog",
+    "ice"
+  ],
+  "freezing-rain": [
+    "cloud",
+    "rain",
+    "ice"
+  ],
+  "frost": [
+    "ice"
+  ],
+  "hail": [
+    "cloud",
+    "ice",
+    "ice"
+  ],
+  "haze": [
+    "sun",
+    "fog"
+  ],
+  "heat": [
+    "heat",
+    "heat"
+  ],
+  "heavy-rain": [
+    "cloud",
+    "rain"
+  ],
+  "heavy-snow": [
+    "cloud",
+    "snow"
+  ],
+  "humidity": [
+    "rain"
+  ],
+  "hurricane": [
+    "wind",
+    "wind"
+  ],
+  "light-snow": [
+    "cloud",
+    "snow"
+  ],
+  "mostly-cloudy": [
+    "cloud",
+    "cloud"
+  ],
+  "partly-cloudy-day": [
+    "sun",
+    "sun",
+    "cloud"
+  ],
+  "partly-cloudy-night": [
+    "moon",
+    "cloud"
+  ],
+  "rain": [
+    "cloud",
+    "rain"
+  ],
+  "rain-day": [
+    "sun",
+    "sun",
+    "cloud",
+    "rain"
+  ],
+  "rain-night": [
+    "moon",
+    "cloud",
+    "rain"
+  ],
+  "showers": [
+    "cloud",
+    "rain"
+  ],
+  "showers-day": [
+    "sun",
+    "sun",
+    "cloud",
+    "rain"
+  ],
+  "showers-night": [
+    "moon",
+    "cloud",
+    "rain"
+  ],
+  "sleet": [
+    "cloud",
+    "rain",
+    "ice",
+    "ice"
+  ],
+  "smoke": [
+    "fog"
+  ],
+  "snow": [
+    "cloud",
+    "snow"
+  ],
+  "snow-day": [
+    "sun",
+    "sun",
+    "cloud",
+    "snow"
+  ],
+  "snow-night": [
+    "moon",
+    "cloud",
+    "snow"
+  ],
+  "snow-showers": [
+    "cloud",
+    "snow"
+  ],
+  "snow-showers-day": [
+    "sun",
+    "sun",
+    "cloud",
+    "snow"
+  ],
+  "snow-showers-night": [
+    "moon",
+    "cloud",
+    "snow"
+  ],
+  "storm-surge": [
+    "rain"
+  ],
+  "sunrise": [
+    "sun"
+  ],
+  "sunset": [
+    "sun"
+  ],
+  "thermometer": [
+    "heat",
+    "heat"
+  ],
+  "thunderstorm": [
+    "cloud",
+    "bolt"
+  ],
+  "thunderstorm-day": [
+    "sun",
+    "sun",
+    "cloud",
+    "bolt"
+  ],
+  "thunderstorm-night": [
+    "moon",
+    "cloud",
+    "bolt"
+  ],
+  "tornado": [
+    "wind"
+  ],
+  "umbrella": [
+    "rain"
+  ],
+  "uv-index": [
+    "sun",
+    "sun",
+    "sun"
+  ],
+  "wildfire": [
+    "heat"
+  ],
+  "wind": [
+    "wind"
+  ],
+  "wind-gust": [
+    "wind"
+  ],
+  "wintry-mix": [
+    "cloud",
+    "rain",
+    "snow"
+  ]
+}

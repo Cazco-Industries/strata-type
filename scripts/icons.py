@@ -107,7 +107,7 @@ def huge_svg(name):
 
 def build_icons(source,out):
     source=Path(source).expanduser().resolve()
-    paths=sorted(source.glob('*.svg'))
+    paths=sorted(source.glob('*.svg'),key=lambda p:p.stem)
     if not paths:raise ValueError('No candidate icons found')
     out.mkdir(parents=True,exist_ok=True)
     svgs=out/'svg';react=out/'react';svgs.mkdir(exist_ok=True);react.mkdir(exist_ok=True)
@@ -159,6 +159,96 @@ def build_icons(source,out):
     fb.font.flavor='woff2';fb.save(out/'StrataIcons.woff2')
     dump(out/'manifest.json',{'version':ver,'sha256':digest(source),'stroke_width':float(next(iter(widths))),'icons':mapping})
     notices=out/'licenses';notices.mkdir(exist_ok=True)
-    for pattern in ['lucide-*','hugeicons-free-*']:
+    for pattern in ['lucide-*','feather-*','hugeicons-free-*']:
         for path in (ROOT/'licenses').glob(pattern):shutil.copyfile(path,notices/path.name)
     return {'icons':len(mapping),'woff2_bytes':(out/'StrataIcons.woff2').stat().st_size,'source_sha256':digest(source)}
+
+
+def validate_filled(root):
+    errors=[]
+    if root.get('viewBox')!='0 0 24 24':errors.append('viewBox must be 0 0 24 24')
+    for el in root.iter():
+        tag=el.tag.split('}')[-1]
+        if el is not root and tag not in DRAW:errors.append(f'unsupported element {tag}')
+        for key,value in el.attrib.items():
+            if key=='data-layer':
+                if tag!='g':errors.append('data-layer only on <g>')
+                elif value not in LAYERS:errors.append(f'unknown layer {value}')
+                continue
+            if key not in ATTR:errors.append(f'unexpected attribute {key}')
+            if key=='fill' and value not in ('none','currentColor'):errors.append('unexpected fill')
+            if key=='stroke' and value not in ('none','currentColor'):errors.append('unexpected stroke')
+            if key=='stroke-width' and not 0<float(value)<=3:errors.append('invalid stroke width')
+            if key in ('stroke-linecap','stroke-linejoin') and value!='round':errors.append('inconsistent cap/join')
+    return sorted(set(errors))
+
+
+def _filled_svg_to_pathops(root):
+    parts=[]
+    def walk(el,inherited_fill,inherited_stroke,inherited_sw):
+        tag=el.tag.split('}')[-1]
+        f=el.get('fill',inherited_fill)
+        s=el.get('stroke',inherited_stroke)
+        sw=float(el.get('stroke-width',inherited_sw))
+        if tag=='g' or el is root:
+            for ch in el:walk(ch,f,s,sw)
+            return
+        mini=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{ET.tostring(el,encoding="unicode")}</svg>'
+        base=pathops.Path()
+        SVGPath.fromstring(mini).draw(base.getPen())
+        if f=='currentColor':
+            fp=pathops.Path();base.draw(fp.getPen());fp.convertConicsToQuads(0.01);fp.simplify();parts.append(fp)
+        if s=='currentColor':
+            sp=pathops.Path();base.draw(sp.getPen());sp.stroke(sw,pathops.LineCap.ROUND_CAP,pathops.LineJoin.ROUND_JOIN,4);sp.convertConicsToQuads(0.01);sp.simplify();parts.append(sp)
+    walk(root,root.get('fill','none'),root.get('stroke','none'),float(root.get('stroke-width','1.875')))
+    merged=pathops.Path()
+    if parts:
+        pathops.union(parts,merged.getPen())
+        merged.convertConicsToQuads(0.001)
+        merged.simplify()
+    return merged
+
+
+def build_filled_icons(source,out):
+    source=Path(source).expanduser().resolve()
+    paths=sorted(source.glob('*.svg'),key=lambda p:p.stem)
+    if not paths:raise ValueError('No candidate filled icons found')
+    out.mkdir(parents=True,exist_ok=True)
+    svgs=out/'svg';react=out/'react';svgs.mkdir(exist_ok=True);react.mkdir(exist_ok=True)
+    mapping={};components=set();glyphs={};metrics={};cmap={};exports=[]
+    notdef=TTGlyphPen(None);glyphs['.notdef']=notdef.glyph();metrics['.notdef']=(1000,0)
+    for index,path in enumerate(paths):
+        if path.is_symlink() or not re.fullmatch('[a-z][a-z0-9-]*',path.stem):raise ValueError(f'Unsafe semantic SVG name: {path.name}')
+        root=parse_svg(path);errors=validate_filled(root)
+        if errors:raise ValueError(f'{path}: {errors}')
+        svg=re.sub(r'>\s+<','><',ET.tostring(root,encoding='unicode')).strip()
+        (svgs/path.name).write_text(svg+'\n')
+        component=''.join(w.title() for w in path.stem.split('-'))+'FilledIcon'
+        if component in components:raise ValueError(f'Component name collision: {component}')
+        components.add(component)
+        attrs={'stroke-width':'strokeWidth','stroke-linecap':'strokeLinecap','stroke-linejoin':'strokeLinejoin','fill-rule':'fillRule','clip-rule':'clipRule'}
+        body=svg[svg.index('>')+1:svg.rindex('</')]
+        body=re.sub(r'\bns\d+:','',body)
+        for a,b in attrs.items():body=body.replace(a+'=',b+'=')
+        text='// ISC and MIT notices accompany this component set.\nimport type { SVGProps } from "react";\n'
+        text+=f'export function {component}(props: SVGProps<SVGSVGElement>) {{ return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {{...props}}>{body}</svg>; }}\n'
+        (react/f'{component}.tsx').write_text(text)
+        exports.append(f'export {{ {component} }} from "./{component}";')
+        p=_filled_svg_to_pathops(root)
+        pen=TTGlyphPen(None)
+        p.draw(TransformPen(Cu2QuPen(pen,0.5,reverse_direction=True),(1000/24,0,0,-1000/24,0,850)))
+        glyph='i'+str(index);glyphs[glyph]=pen.glyph()
+        glyphs[glyph].recalcBounds(glyphs)
+        metrics[glyph]=(1000,glyphs[glyph].xMin)
+        codepoint=0xe000+index;cmap[codepoint]=glyph;mapping[path.stem]={'codepoint':f'{codepoint:04X}','component':component,'svg':f'svg/{path.name}'}
+    (react/'index.ts').write_text('\n'.join(exports)+'\n')
+    ver=release_version();rev_val,rev_str=opentype_revision(ver)
+    fb=FontBuilder(1000,isTTF=True);fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs);fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=850,descent=-150)
+    fb.setupNameTable({'familyName':'Strata Icons Filled','styleName':'Regular','uniqueFontIdentifier':f'StrataIconsFilled-Regular;{ver}','fullName':'Strata Icons Filled Regular','psName':'StrataIconsFilled-Regular','version':f'Version {rev_str};{ver}','copyright':'ISC and MIT; notices accompany this font.'})
+    fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=1000,usWinDescent=150);fb.setupPost();fb.setupMaxp()
+    fb.font['head'].fontRevision=rev_val
+    fb.font['head'].created=fb.font['head'].modified=3406620153
+    fb.font.flavor='woff2';fb.save(out/'StrataIconsFilled.woff2')
+    dump(out/'manifest.json',{'version':ver,'style':'filled','sha256':digest(source),'icons':mapping})
+    return {'icons':len(mapping),'woff2_bytes':(out/'StrataIconsFilled.woff2').stat().st_size,'source_sha256':digest(source)}

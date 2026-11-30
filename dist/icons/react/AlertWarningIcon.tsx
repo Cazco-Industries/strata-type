@@ -1,3 +1,3 @@
 // ISC and MIT notices accompany this component set.
 import type { SVGProps } from "react";
-export function AlertWarningIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.875} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d="M10.4 4.15 Q12 1.4 13.6 4.15 L21.05 17.35 Q22.6 20.25 19.3 20.25 H4.7 Q1.4 20.25 2.95 17.35 Z M12 8.5 V12.75 M12 16.5 V16.6" /></svg>; }
+export function AlertWarningIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.875} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d="M13.761 4.77 L20.913 18.052 A2 2 0 0 1 19.152 21 H4.848 A2 2 0 0 1 3.087 18.052 L10.239 4.77 A2 2 0 0 1 13.761 4.77 Z M12 9 V13 M12 16.95 V17.05" /></svg>; }
