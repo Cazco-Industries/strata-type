@@ -20,8 +20,8 @@ substitution), so the units match `°C` and `°F` exactly; the standalone
 signs, drawn only where no shaping happens, keep r10's round ring at
 0.705-0.74 of the degree sign's height and fit a condensed full-height
 letter so all ink stays inside the 1217 cell (TEMP_MODE 'cell', the WIDTH
-solved per master by `temp_fit_width`). Operator ligatures are opt-in (dlig
-and ss11; `opt_in_ligatures`).
+solved per master by `temp_fit_width`). Operator ligatures are on by
+default in calt and available via dlig and ss11 when calt is disabled.
 """
 import math
 import re
@@ -1248,21 +1248,13 @@ def square_dots(masters, ref_name='m00'):
     return done
 
 
-# ------------------------------------------------------------------ ligatures opt-in
+# ------------------------------------------------------------------ operator ligatures
 
-# r9: the operator ligatures are off by default. Every lookup of the `calt`
-# ligature family moves to `dlig` and to stylistic set LIG_SET (the same
-# lookups, in the same order, so either feature gives the r8 ligatures):
-# the two- to four-character ligatures (rules that set `.spacer` and `.liga`
-# glyphs: === !== == != <= >= ++ && :: ... www and the rest) and the
-# arbitrary-length sequences (LIG_SEQ: => ==> <== and -> --> <-- arrows,
-# ### and ___). `calt` keeps only the contextual forms that leave one glyph
-# per character (CALT_KEEP: the && pair form ss03 needs, colons centred
-# between < and >, the x in 0xFF, lowered operators between lowercase, the
-# raised colon between capitals, the Greek capitals, the dotless i/j and
-# l forms after f and capitals, and the two- and three-em dashes). Every
-# lookup is defined once, at the place the calt block stood, so the lookup
-# list and its order are r8's; only the features that reference them change.
+# Keep the full contextual lookup sequence in calt. dlig and ss11 also
+# reference the operator lookups so applications can disable calt and still
+# request the two- to four-character ligatures and variable-length sequences.
+# CALT_KEEP identifies the contextual forms specific to calt, including
+# ampersand pairing, contextual operators and colons, and long dashes.
 LIG_SET = 'ss11'
 LIG_SET_NAME = 'Operator ligatures'
 LIG_SEQ = ('equal_arrows', 'hyphen_arrows', 'numbersigns', 'underscores')
@@ -1318,7 +1310,7 @@ def _is_ligature(kind, name, text):
 
 
 def opt_in_ligatures(masters):
-    """Operator ligatures off by default, on under dlig and LIG_SET."""
+    """Keep default contextual shaping and expose explicit operator features."""
     done = None
     for f in masters.values():
         fea = f.features.text
@@ -1335,13 +1327,12 @@ def opt_in_ligatures(masters):
             else:
                 out.append(t)
         refs = lambda names: '\n'.join(f'    lookup {n};' for n in names)
-        out.append('\nfeature calt {\n' + refs(keep) + '\n} calt;')
+        out.append('\nfeature calt {\n' + refs(n for k, n, _ in items if k != 'note') + '\n} calt;')
         out.append('\nfeature dlig {\n' + refs(lig) + '\n} dlig;')
         out.append(f'\nfeature {LIG_SET} {{\nfeatureNames {{\n  name "{LIG_SET_NAME}";\n}};\n' + refs(lig) + f'\n}} {LIG_SET};')
         assert f'feature {LIG_SET} ' not in fea and 'feature dlig ' not in fea
         fea = fea[:block.start()] + '\n' + '\n'.join(out) + fea[block.end():]
-        # aalt keeps collecting the moved lookups right where calt stood, so
-        # its alternates (and the lookup list) stay r8's.
+        # Preserve the aalt references to the contextual and operator features.
         aalt = one(r'\nfeature aalt \{.*?\n\} aalt;', fea)
         ref = one(r'\nfeature calt;', aalt.group(0))
         a = aalt.group(0)
@@ -1584,7 +1575,7 @@ def run(masters, folder):
     open_triple_bars(masters)
     add_glyphs(masters)
     at_amp_defaults(masters)
-    print('mono ligatures moved to dlig and %s (lookups moved, kept in calt)' % LIG_SET, opt_in_ligatures(masters))
+    print('mono ligatures in calt, dlig and %s (operator, contextual lookups)' % LIG_SET, opt_in_ligatures(masters))
     print('mono squarer rounds', identity.rounds(masters, alpha=MONO_ROUNDS, ref_name='m00'))
     cut = identity.terminals(masters, identity.eligible(masters['m00']), ref_name='m00',
                              groups={'m00': ('m00', 'm01')}, text={'m00'})

@@ -111,9 +111,8 @@ MONO_ALL = TEMP + UNIT_FOLLOW
 # region: the default instance is the Regular text master). Nothing else
 # moves. In the built serif, only gvar regions that peak at opsz 8 may change
 # (the default instance and the text and display regions keep r6's
-# numbers). In the built mono, GSUB changes (r9 item 4: the operator
-# ligatures move from calt to dlig and ss11) and the name table gains the
-# ss11 feature name; no other table changes.
+# numbers). In the built mono, GSUB keeps the operator lookups in calt and
+# also exposes them via dlig and ss11. The name table adds the ss11 label.
 INTENDED = {
     'added_layers': {'serif': {m: set(FADE_LAYERS) for m in FADE_ON}},
     'sources': {

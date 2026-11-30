@@ -2,9 +2,9 @@
 - Sans, Rounded, Mono (TTF and WOFF2): file sha256 and every table's bytes equal the reference.
 - Serif: table set, and which tables differ (expected: gvar, HVAR and tables that carry region lists).
 - Serif default-instance advances (hmtx) equal the reference.
-- Mono: default shaping of the operator string gives one glyph per character; shaped
+- Mono: operator substitutions preserve one cell per character; shaped
   72℉–75℉ 20℃/h equals typed 72°F–75°F 20°C/h (glyphs and positions, wght 300-700,
-  default, ligatures off and opt-in).
+  default, contextual alternates off and explicit operator ligatures).
 usage: .venv/bin/python -I candidates/r12-type/checks/bincheck.py [CAND] [REF]   (small step: fontTools + HarfBuzz)"""
 import hashlib, sys
 import uharfbuzz as hb
@@ -13,7 +13,9 @@ from pathlib import Path
 B = str(Path(__file__).resolve().parents[3] / 'build')
 cand = sys.argv[1] if len(sys.argv) > 1 else 'r12-type'
 ref = sys.argv[2] if len(sys.argv) > 2 else 'r11-type'
-FEATS = {'default': {}, 'off': {'calt': False, 'liga': False}, 'optin': {'calt': True, 'liga': True, 'dlig': True, 'ss11': True}}
+FEATS = {'default': {}, 'off': {'calt': False, 'liga': False},
+         'optin': {'calt': True, 'liga': True, 'dlig': True, 'ss11': True},
+         'dlig': {'calt': False, 'dlig': True}, 'ss11': {'calt': False, 'ss11': True}}
 ok = True
 
 
@@ -62,5 +64,13 @@ for fk, fv in FEATS.items():
 ops = 'a === b !== c => d <= e >= f != g -> h'
 n, _ = shape(mono, ops, {})
 check('mono default shaping: one glyph per character', len(n) == len(ops), f'{len(n)} glyphs / {len(ops)} chars')
+if cand == 'r13-type':
+    cmap = TTFont(mono).getBestCmap()
+    literal = [cmap[ord(ch)] for ch in ops]
+    check('mono calt off: plain cmap glyphs', shape(mono, ops, FEATS['off'])[0] == literal)
+    check('mono default shaping substitutes operator glyphs', any('.liga' in glyph or '.seq' in glyph for glyph in n))
+    for feature in ('dlig', 'ss11'):
+        check(f'mono {feature} restores the default operator glyphs', shape(mono, ops, FEATS[feature]) == shape(mono, ops, {}))
+
 print('ALL PASS' if ok else 'SOME FAIL')
 sys.exit(0 if ok else 1)

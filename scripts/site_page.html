@@ -195,7 +195,7 @@ details.meta dd { margin: 0; overflow-wrap: anywhere; }
 .code-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line);
   font-size: 12px; color: var(--ink-3); flex-wrap: wrap; }
 .code pre { margin: 0; padding: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre; tab-size: 2; cursor: pointer; }
-.code pre.nolig { font-variant-ligatures: none; }
+.code pre.nolig { font-variant-ligatures: no-contextual; }
 .rpair .line { grid-template-columns: 132px minmax(0, 1fr) auto; }
 .rpair .txt { line-height: 1.05; }
 
@@ -806,14 +806,13 @@ footer { padding: 30px 0 60px; font-size: 12px; color: var(--ink-3); }
         const pre = h('pre', { dataset: { flag: '1' }, text });
         const lig = h('input', { type: 'checkbox', checked: st.lig });
         pre._flag = () => typeCtx(key, { kind: 'line', target: label + ' sample, ligatures ' + (st.lig ? 'on' : 'off'), size: 14 });
-        const ligNames = f.gsub.filter(g => g.tag === 'calt' || g.tag === 'liga' || g.tag === 'dlig').map(g => g.tag);
         lig.addEventListener('change', () => { st.lig = lig.checked; codeBlocks.forEach(c => c.sync()); });
         const block = h('div', { class: 'code' }, h('div', { class: 'code-top' }, h('span', { text: label + ' · 14 px' }),
-          h('label', { class: 'inline' }, lig, 'Ligatures on (' + (ligNames.join(' + ') || 'none in font') + ')')), pre);
+          h('label', { class: 'inline' }, lig, 'Use coding ligatures')), pre);
         block.sync = () => {
           lig.checked = st.lig;
           pre.classList.toggle('nolig', !st.lig);
-          pre.style.fontFeatureSettings = featureCss(f, st.feats, st.lig ? null : ['calt', 'liga', 'dlig']);
+          pre.style.fontFeatureSettings = featureCss(f, st.feats, st.lig ? null : ['calt', 'liga', 'dlig', 'ss10', 'ss11']);
         };
         codeBlocks.push(block);
         spec.append(block);
