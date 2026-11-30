@@ -1327,7 +1327,10 @@ def opt_in_ligatures(masters):
             else:
                 out.append(t)
         refs = lambda names: '\n'.join(f'    lookup {n};' for n in names)
-        out.append('\nfeature calt {\n' + refs(n for k, n, _ in items if k != 'note') + '\n} calt;')
+        # List the contextual lookups first so aalt offers their alternates
+        # (greater.center, not a ligature piece) ahead of the ligatures. Lookups
+        # still apply in lookup-list order, so shaping is unchanged.
+        out.append('\nfeature calt {\n' + refs([*keep, *lig]) + '\n} calt;')
         out.append('\nfeature dlig {\n' + refs(lig) + '\n} dlig;')
         out.append(f'\nfeature {LIG_SET} {{\nfeatureNames {{\n  name "{LIG_SET_NAME}";\n}};\n' + refs(lig) + f'\n}} {LIG_SET};')
         assert f'feature {LIG_SET} ' not in fea and 'feature dlig ' not in fea

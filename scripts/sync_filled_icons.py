@@ -564,6 +564,8 @@ def build_one(name: str, layers_map: dict[str, list[str | None]]) -> str:
 def main() -> None:
     layers_map: dict[str, list[str | None]] = json.loads(LAYERS_PATH.read_text())
     sources = sorted(p for p in SOURCE_DIR.glob("*.svg") if p.is_file())
+    if not sources:
+        raise SystemExit(f"No source SVGs found in {SOURCE_DIR}")
     TARGET_DIR.mkdir(parents=True, exist_ok=True)
     existing = {p.stem for p in TARGET_DIR.glob("*.svg")}
     source_stems = {p.stem for p in sources}

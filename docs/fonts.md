@@ -112,6 +112,7 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
 - **Coding ligatures are on by default** through `calt`, as in Fira Code (`===`, `!==`, `=>`, `<=`, `>=`, `->`, `www` and others). Every ligature still takes one cell per character, so columns stay aligned.
   - To keep raw METAR, TAF and forecast-discussion text literal, set `font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
   - Apps that switch `calt` off can turn the coding ligatures back on with `dlig` or `ss11` (`Operator ligatures`).
+  - A ligature wins over a variant of the same characters, as in Fira Code: `cv28` dots in `{..}` and the `ss06` thin `\` in `/\` show only with `calt` off.
   - Text ligatures (`fi`, `fl`, `Tl` and others) are opt-in through `ss10`.
 - **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) holds the full-coverage variable font `StrataMono[wght].ttf` and five static weights, Light (`300`) to Bold (`700`). Install one or the other, not both, so apps see a single `Strata Mono` family.
 - **Nerd Font Mono TTFs:** [`dist/fonts/nerd/`](../dist/fonts/nerd/) holds the same five weights as `StrataMono Nerd Font Mono`, with the Nerd Fonts 3.5.1 icon sets added for terminal prompts and editors. Each icon is one cell wide, and the Strata glyphs and shaping are unchanged. The Strata outlines are under the [Mono OFL notice](../licenses/mono-LICENSE); the Nerd Fonts and icon-set notices are in [`licenses/nerd-fonts/`](../licenses/nerd-fonts/) and ship in `dist/licenses/nerd-fonts/`.

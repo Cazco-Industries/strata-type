@@ -48,7 +48,7 @@ def write_mono_desktop(full_ttf, directory, version):
             values = {1: family if ribbi else f'{family} {style}',
                       2: 'Bold' if weight == 700 else 'Regular',
                       3: f'{ps_name};{version}', 4: f'{family} {style}', 6: ps_name}
-            for name_id in (16, 17, 25):
+            for name_id in (16, 17, 18, 25):
                 names.removeNames(nameID=name_id)
             if not ribbi:
                 values.update({16: family, 17: style})

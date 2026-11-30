@@ -90,6 +90,7 @@ def patch_desktop(static_fonts, out, archive, fontforge_python, version):
                     value = patch_names.getDebugName(name_id)
                     if value is not None:
                         names.setName(value, name_id, 3, 1, 0x409)
+                names.removeNames(nameID=18)
                 names.setName(f'{names.getDebugName(6)};{version}', 3, 3, 1, 0x409)
                 names.setName(f'Version {revision};{version}', 5, 3, 1, 0x409)
                 output = out / patched_path.name

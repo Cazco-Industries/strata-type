@@ -9,6 +9,7 @@ from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 
 TARGET = re.compile(r'\.(?:liga|seq)(?:\.|$)')
+PIECE = re.compile(r'\.(?:liga|seq|spacer)(?:\.|$)')
 
 
 def context_rules(subtable):
@@ -72,6 +73,32 @@ def ligatures(font):
     return witnesses, targets
 
 
+def contextual_alternates(font):
+    """Map each glyph to the forms the non-ligature calt lookups can give it."""
+    gsub = font['GSUB'].table
+    lookups = gsub.LookupList.Lookup
+    features = {r.FeatureTag: r.Feature.LookupListIndex for r in gsub.FeatureList.FeatureRecord}
+    alternates, seen = defaultdict(set), set()
+
+    def collect(index):
+        if index in seen:
+            return
+        seen.add(index)
+        lookup = lookups[index]
+        for subtable in lookup.SubTable:
+            if lookup.LookupType == 1:
+                for src, dest in subtable.mapping.items():
+                    alternates[src].add(dest)
+            elif lookup.LookupType == 6:
+                for _, records in context_rules(subtable):
+                    for record in records:
+                        collect(record.LookupListIndex)
+    for index in features['calt']:
+        if index not in features['dlig']:
+            collect(index)
+    return alternates
+
+
 def shaper(path, weight=None):
     face = hb.Face(path.read_bytes())
     font = hb.Font(face)
@@ -115,9 +142,16 @@ def verify(path):
     with TTFont(path) as font:
         witnesses, targets = ligatures(font)
         cmap = font.getBestCmap()
+        contextual = contextual_alternates(font)
     inventory = set().union(*targets.values())
     assert len(inventory) == 176, len(inventory)
     changed_samples = {}
+    # aalt never offers a ligature piece ahead of a character's contextual form.
+    shape = shaper(path)
+    for cp, glyph in sorted(cmap.items()):
+        if glyph in contextual:
+            first = shape(chr(cp), {'aalt': True, 'calt': False})[0][0]
+            assert first in contextual[glyph] or not PIECE.search(first), (path, chr(cp), 'aalt', first)
     for weight in (300, 400, 700):
         shape = shaper(path, weight)
         reached = set()
