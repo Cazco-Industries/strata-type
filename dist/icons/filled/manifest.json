@@ -13,30 +13,30 @@
       "component": "AirQualityFilledIcon",
       "svg": "svg/air-quality.svg"
     },
-    "alert-advisory": {
+    "alert": {
       "codepoint": "E002",
+      "component": "AlertFilledIcon",
+      "svg": "svg/alert.svg"
+    },
+    "alert-advisory": {
+      "codepoint": "E003",
       "component": "AlertAdvisoryFilledIcon",
       "svg": "svg/alert-advisory.svg"
     },
     "alert-emergency": {
-      "codepoint": "E003",
+      "codepoint": "E004",
       "component": "AlertEmergencyFilledIcon",
       "svg": "svg/alert-emergency.svg"
     },
     "alert-warning": {
-      "codepoint": "E004",
+      "codepoint": "E005",
       "component": "AlertWarningFilledIcon",
       "svg": "svg/alert-warning.svg"
     },
     "alert-watch": {
-      "codepoint": "E005",
+      "codepoint": "E006",
       "component": "AlertWatchFilledIcon",
       "svg": "svg/alert-watch.svg"
-    },
-    "alert": {
-      "codepoint": "E006",
-      "component": "AlertFilledIcon",
-      "svg": "svg/alert.svg"
     },
     "back": {
       "codepoint": "E007",
@@ -103,15 +103,15 @@
       "component": "CloseFilledIcon",
       "svg": "svg/close.svg"
     },
-    "cloudy-windy": {
-      "codepoint": "E014",
-      "component": "CloudyWindyFilledIcon",
-      "svg": "svg/cloudy-windy.svg"
-    },
     "cloudy": {
-      "codepoint": "E015",
+      "codepoint": "E014",
       "component": "CloudyFilledIcon",
       "svg": "svg/cloudy.svg"
+    },
+    "cloudy-windy": {
+      "codepoint": "E015",
+      "component": "CloudyWindyFilledIcon",
+      "svg": "svg/cloudy-windy.svg"
     },
     "cold": {
       "codepoint": "E016",
@@ -283,20 +283,20 @@
       "component": "RadarFilledIcon",
       "svg": "svg/radar.svg"
     },
-    "rain-day": {
+    "rain": {
       "codepoint": "E038",
+      "component": "RainFilledIcon",
+      "svg": "svg/rain.svg"
+    },
+    "rain-day": {
+      "codepoint": "E039",
       "component": "RainDayFilledIcon",
       "svg": "svg/rain-day.svg"
     },
     "rain-night": {
-      "codepoint": "E039",
+      "codepoint": "E03A",
       "component": "RainNightFilledIcon",
       "svg": "svg/rain-night.svg"
-    },
-    "rain": {
-      "codepoint": "E03A",
-      "component": "RainFilledIcon",
-      "svg": "svg/rain.svg"
     },
     "refresh": {
       "codepoint": "E03B",
@@ -318,20 +318,20 @@
       "component": "ShareFilledIcon",
       "svg": "svg/share.svg"
     },
-    "showers-day": {
+    "showers": {
       "codepoint": "E03F",
+      "component": "ShowersFilledIcon",
+      "svg": "svg/showers.svg"
+    },
+    "showers-day": {
+      "codepoint": "E040",
       "component": "ShowersDayFilledIcon",
       "svg": "svg/showers-day.svg"
     },
     "showers-night": {
-      "codepoint": "E040",
+      "codepoint": "E041",
       "component": "ShowersNightFilledIcon",
       "svg": "svg/showers-night.svg"
-    },
-    "showers": {
-      "codepoint": "E041",
-      "component": "ShowersFilledIcon",
-      "svg": "svg/showers.svg"
     },
     "sleet": {
       "codepoint": "E042",
@@ -343,35 +343,35 @@
       "component": "SmokeFilledIcon",
       "svg": "svg/smoke.svg"
     },
-    "snow-day": {
+    "snow": {
       "codepoint": "E044",
+      "component": "SnowFilledIcon",
+      "svg": "svg/snow.svg"
+    },
+    "snow-day": {
+      "codepoint": "E045",
       "component": "SnowDayFilledIcon",
       "svg": "svg/snow-day.svg"
     },
     "snow-night": {
-      "codepoint": "E045",
+      "codepoint": "E046",
       "component": "SnowNightFilledIcon",
       "svg": "svg/snow-night.svg"
     },
+    "snow-showers": {
+      "codepoint": "E047",
+      "component": "SnowShowersFilledIcon",
+      "svg": "svg/snow-showers.svg"
+    },
     "snow-showers-day": {
-      "codepoint": "E046",
+      "codepoint": "E048",
       "component": "SnowShowersDayFilledIcon",
       "svg": "svg/snow-showers-day.svg"
     },
     "snow-showers-night": {
-      "codepoint": "E047",
+      "codepoint": "E049",
       "component": "SnowShowersNightFilledIcon",
       "svg": "svg/snow-showers-night.svg"
-    },
-    "snow-showers": {
-      "codepoint": "E048",
-      "component": "SnowShowersFilledIcon",
-      "svg": "svg/snow-showers.svg"
-    },
-    "snow": {
-      "codepoint": "E049",
-      "component": "SnowFilledIcon",
-      "svg": "svg/snow.svg"
     },
     "storm-surge": {
       "codepoint": "E04A",
@@ -393,20 +393,20 @@
       "component": "ThermometerFilledIcon",
       "svg": "svg/thermometer.svg"
     },
-    "thunderstorm-day": {
+    "thunderstorm": {
       "codepoint": "E04E",
+      "component": "ThunderstormFilledIcon",
+      "svg": "svg/thunderstorm.svg"
+    },
+    "thunderstorm-day": {
+      "codepoint": "E04F",
       "component": "ThunderstormDayFilledIcon",
       "svg": "svg/thunderstorm-day.svg"
     },
     "thunderstorm-night": {
-      "codepoint": "E04F",
+      "codepoint": "E050",
       "component": "ThunderstormNightFilledIcon",
       "svg": "svg/thunderstorm-night.svg"
-    },
-    "thunderstorm": {
-      "codepoint": "E050",
-      "component": "ThunderstormFilledIcon",
-      "svg": "svg/thunderstorm.svg"
     },
     "today": {
       "codepoint": "E051",
@@ -438,15 +438,15 @@
       "component": "WildfireFilledIcon",
       "svg": "svg/wildfire.svg"
     },
-    "wind-gust": {
-      "codepoint": "E057",
-      "component": "WindGustFilledIcon",
-      "svg": "svg/wind-gust.svg"
-    },
     "wind": {
-      "codepoint": "E058",
+      "codepoint": "E057",
       "component": "WindFilledIcon",
       "svg": "svg/wind.svg"
+    },
+    "wind-gust": {
+      "codepoint": "E058",
+      "component": "WindGustFilledIcon",
+      "svg": "svg/wind-gust.svg"
     },
     "wintry-mix": {
       "codepoint": "E059",

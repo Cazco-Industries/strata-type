@@ -28,71 +28,71 @@
     },
     "mono": {
       "coreWoff2": "fonts/core/StrataMono.woff2",
-      "coreWoff2Bytes": 63404,
-      "coreWoff2Sha256": "603cc12c1f19ec9bd2dfe9bc63c970732e9b418d4341148e4717c01fec4383f1",
+      "coreWoff2Bytes": 63508,
+      "coreWoff2Sha256": "d3a23b572e576d22e4bb6018af523eff32f8abd0c59e4398b417176d22a47300",
       "coreTtf": "fonts/core/StrataMono.ttf",
       "coreTtfBytes": 140980,
-      "coreTtfSha256": "d3417b842ef476100e57608f42404e5bd3254784f2beeebffb1e033e32f77ece",
+      "coreTtfSha256": "16c291ad4c7d72de04839bc62d86cd33b23156f5f2929cf119abfb7d910a854a",
       "fullWoff2": "fonts/full/StrataMono.woff2",
-      "fullWoff2Bytes": 164908,
-      "fullWoff2Sha256": "c69ae00bce35801ce0b0f6a78efc191a9b7341b1fcf44e711e10de11848d426f",
+      "fullWoff2Bytes": 164980,
+      "fullWoff2Sha256": "fafb91779f0a14549d4bc1c19a6b3187fe2e7e6e808368ab0bbfcdbd54a3b146",
       "desktopVariable": {
         "path": "fonts/desktop/StrataMono[wght].ttf",
-        "bytes": 431092,
-        "sha256": "76185795f3363121d3d65a89a79bd021d74739d8259049210334837a4875941c"
+        "bytes": 431260,
+        "sha256": "e66105ab93e78861383e309e1d9a1e33cdb33501019bdf1f49a686346e96ce27"
       },
       "desktopStatic": [
         {
           "path": "fonts/desktop/StrataMono-Light.ttf",
-          "bytes": 250564,
-          "sha256": "24c27b86b47bd89518582a1dbf498a866377d8c5cc38f7fd3726e4e77e34ce4f"
+          "bytes": 250512,
+          "sha256": "475cb1864db64985301b6229e3d9b9a2d54cd57e3aac6d04413e25f80f6ba8e5"
         },
         {
           "path": "fonts/desktop/StrataMono-Regular.ttf",
-          "bytes": 250412,
-          "sha256": "bdd8ad468647c8b98f46b24b0f67ffd61d14eab714866acbd78b9f0e4faee31c"
+          "bytes": 250400,
+          "sha256": "43e6aa8d3c7d9d63ff4fca2f2f549ccb1971a1b91d0619f579cd2a2e04ec8c6e"
         },
         {
           "path": "fonts/desktop/StrataMono-Medium.ttf",
-          "bytes": 250528,
-          "sha256": "edbe56f3f3470f05bf70845a27f5ba777a57ca4d10e625d1ce3b2fa87e4db118"
+          "bytes": 250476,
+          "sha256": "8d60cecd6bcaace1c4f0f95c9f10d38e4ffc50a5ea8c4694c516c07741d048cc"
         },
         {
           "path": "fonts/desktop/StrataMono-SemiBold.ttf",
-          "bytes": 250512,
-          "sha256": "d1ab810a2745735f443a72a38f22e04fadbefebf5dec15872a81df88bedc6958"
+          "bytes": 250460,
+          "sha256": "1987e4a0b133a254e52cbb2d78c3d54bf29f4cb2d5853a36e39e618c0ebc4815"
         },
         {
           "path": "fonts/desktop/StrataMono-Bold.ttf",
-          "bytes": 250768,
-          "sha256": "2dda1d691e6c8d027bc9b4f61c9c2224c3e706eae0f14bea3596d73b8adc1e0c"
+          "bytes": 250720,
+          "sha256": "5cf46b6e1be508ebad7619b68893c27f80a7b4b4f5a6d4fa296cd65c5bf49399"
         }
       ],
       "nerd": [
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Light.ttf",
-          "bytes": 2621216,
-          "sha256": "ecc2c320e56777977eb83655aef585039fdf843ccdbb57c44fd68f38002d50d2"
+          "bytes": 2621164,
+          "sha256": "9a13ad31ec4a6f52da029cdadc9031ac45782503b4852191a34071ccd7da580f"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Regular.ttf",
-          "bytes": 2621072,
-          "sha256": "fd37516fba9658fd668b94e14b5c08e0d3fa960567950538f321c0e934879db3"
+          "bytes": 2621020,
+          "sha256": "4865cb4e29c38c72ebddbc5138482409bab103cb938110fbdecf25508f7b86d2"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Medium.ttf",
-          "bytes": 2621120,
-          "sha256": "67e83b1e7de2093008b667caffeb3310564be808be06189364a280b57bd641ce"
+          "bytes": 2621068,
+          "sha256": "211a6b3f9a27dd9591bf5c0a3e8054cf4ecbc74e0885e7c505a0be3dd6990eda"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-SemiBold.ttf",
-          "bytes": 2620796,
-          "sha256": "6419a1667ca2300a16a5a01ed3cfd9a01d21b0be90480e35ec3b4d5643be4020"
+          "bytes": 2620744,
+          "sha256": "f20f98e4b627a28cdf8057d33c7a2d3114406536a222106dce42688d0628b35a"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Bold.ttf",
-          "bytes": 2621652,
-          "sha256": "b74f8da634a7e46808bcd8e584d827f042ac7bef03d0326856919f3d3b70bef0"
+          "bytes": 2621604,
+          "sha256": "708385c2f6ada94733156505397b15c473a66131ce2829df0e8bf34d4a7f915b"
         }
       ],
       "nerdLicenses": [
@@ -190,29 +190,29 @@
     },
     "sans-rounded": {
       "coreWoff2": "fonts/core/StrataSansRounded.woff2",
-      "coreWoff2Bytes": 101392,
-      "coreWoff2Sha256": "104d415df05ebafbe44bb84fb363d72cbbb5b612e052e07909d39295f7f2fd08",
+      "coreWoff2Bytes": 101452,
+      "coreWoff2Sha256": "e489ac23882ad201a18dd0a52b1f86670a1d968d19483cb05651d58a1912e19f",
       "coreTtf": "fonts/core/StrataSansRounded.ttf",
       "coreTtfBytes": 223704,
       "coreTtfSha256": "cd52e02fa401a1776f8e8cfdff2ddbeeaf6399c877294dced29d50034c80f7eb",
       "fullWoff2": "fonts/full/StrataSansRounded.woff2",
-      "fullWoff2Bytes": 101608,
-      "fullWoff2Sha256": "da3dd91c1213ed58fce6e76054232efc2bdaa471db50b583bf3a0c0abe5c5566"
+      "fullWoff2Bytes": 101372,
+      "fullWoff2Sha256": "22671fb40d55b843b911bdee5385b712ac13a187f4ae9665e7ee168b0cbf735d"
     }
   },
   "icons": {
     "count": 90,
     "strokeWidth": 1.875,
     "woff2": "icons/StrataIcons.woff2",
-    "woff2Bytes": 9128,
-    "woff2Sha256": "1288f99b60e3aeecd0f75fdd3f59fe4b9c8d19bce4e9e5490cf7496e2192b500",
+    "woff2Bytes": 9136,
+    "woff2Sha256": "c33c1e02d80376377ba0c73d11530a4f2e0270bd9618df4b65fab7a275d9bbce",
     "manifest": "icons/manifest.json"
   },
   "iconsFilled": {
     "count": 90,
     "woff2": "icons/filled/StrataIconsFilled.woff2",
-    "woff2Bytes": 7432,
-    "woff2Sha256": "90a7933e95846d21876e9992e48e390d7f02140c50541bb920ac729444b1b78e",
+    "woff2Bytes": 7416,
+    "woff2Sha256": "03b8bd290979ba526bb0c34cd2be557b403c9a196eb01b55dfd19684f0f6b440",
     "manifest": "icons/filled/manifest.json"
   }
 }
