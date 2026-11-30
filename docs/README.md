@@ -9,6 +9,8 @@ The blind council hill-climb concluded on **2026-11-22** (`v27.0.0.0`). Release 
 | Deliverable | Source Set | Canonical Source in Repo | Release Output (`dist/`) | Status |
 | --- | --- | --- | --- | --- |
 | **Typefaces** (4 variable faces) | `r13-type` | `candidates/r13-type/transforms/` | `dist/fonts/{core,full}/` | Packaged (`27.1.0.0`), core `--strict` gate `PASS` (`0` FAILs / `0` kinks), not yet wired into Strata-Weather |
+| **Mono desktop** (variable and 5 static TTFs) | `r13-type` full coverage | `candidates/r13-type/transforms/mono.py` | `dist/fonts/desktop/` | Packaged |
+| **Mono Nerd Font Mono** (5 static TTFs) | Strata Mono and Nerd Fonts 3.5.1 | `upstream.lock.json` | `dist/fonts/nerd/` | Packaged |
 | **Icons — Outline** (90 SVGs + React + WOFF2) | `r15-refined` | `icons/source/` + `icons/layers.json` → `candidates/r13-type/icons/` | `dist/icons/{svg,react,StrataIcons.woff2}` | Packaged (`27.1.0.0`), `draw-icons` lint `0/0` & TSX-typechecked, not yet wired into Strata-Weather |
 | **Icons — Filled** (90 SVGs + React + WOFF2) | `r15-refined` | Derived from `icons/source/` via `scripts/sync_filled_icons.py` → `candidates/r13-type/icons-filled/` | `dist/icons/filled/{svg,react,StrataIconsFilled.woff2}` | Packaged (`27.1.0.0`), gate-validated & TSX-typechecked, not yet wired into Strata-Weather |
 
@@ -46,6 +48,11 @@ Strata Type uses an **annual 4-part version scheme** (`YY.minor.patch.build`), a
 
 All four faces share harmonized vertical metrics (`typoAsc ≈ 0.969`, `typoDesc ≈ −0.241`), aligned x-height/cap-height proportions, default tabular figures, and weather-first typography (`°`, `−`, `℉`, `℃`, fractions, arrows).
 
+Strata Mono uses coding ligatures by default. Use `font-variant-ligatures: no-contextual`
+or `font-feature-settings: "calt" 0` for literal METAR and TAF text. Enable
+`dlig` or `ss11` to restore coding ligatures with `calt` off. Enable `ss10`
+for text ligatures such as `fi`, `fl` and `Tl`.
+
 ## Documents
 
 | Document | Contents |
@@ -76,15 +83,28 @@ make build  CAND=r13-type SUBSET=core
 .venv/bin/python -I scripts/run.py gate --cand r13-type --strict
 make checks CAND=r13-type
 
-# 4. Emit dist/ (core WOFF2+TTF, full WOFF2, outline + filled SVGs/React/WOFF2, release.json)
+# 4. Package the web fonts, desktop TTFs, icons, and manifest
 make dist   CAND=r13-type
 
 # 5. Regenerate local specimen site + Weather Iconography Guide (site/index.html + site/symbols.html)
 make site   FORCE=1
 ```
 
+To package the Nerd Font Mono TTFs as well, download `FontPatcher.zip`
+from the release pinned in [`upstream.lock.json`](../upstream.lock.json).
+Use a Python interpreter with FontForge bindings, installed separately
+from the project's Python environment.
+
+```sh
+make nerd CAND=r13-type NERD_PATCHER_ZIP=/path/to/FontPatcher.zip FONTFORGE_PYTHON=/path/to/python3
+```
+
+The same variables enable Nerd Font packaging in `make dist`. The
+release verifies the archive checksum before use.
+
 ## Licensing Summary
 
 - **Fonts (SIL OFL 1.1):** Zero upstream Reserved Font Names (`Inter`, `Source`, `Fira`) appear in any compiled binary `name` table. Bundled verbatim upstream licenses and copyright notices in `licenses/` and `dist/licenses/` must accompany every distribution.
+- **Strata Mono Nerd Font Mono** ships the Mono OFL notice, the patcher’s MIT notice, and the glyph-source licences included in the archive. See [`dist/licenses/nerd-fonts/`](../dist/licenses/nerd-fonts/).
 - **Icons (ISC & MIT):** Retain the Lucide ISC notice, verbatim Feather MIT notice, and Hugeicons Free Stroke Rounded MIT notice (`licenses/lucide-LICENSE`, `licenses/feather-LICENSE`, `licenses/hugeicons-free-LICENSE.md`, `dist/licenses/`, `dist/icons/licenses/`, and `candidates/r13-type/icons/LICENSES.md`).
 - **Proprietary references:** SF Pro, SF Rounded, New York, SF Symbols, Berkeley Mono, and Hugeicons Pro were never copied, traced, exported, or included as assets.

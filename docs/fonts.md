@@ -109,18 +109,21 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
 - **Temperature unit shaping (`ccmp`, default ON):**
   - `℉` (`U+2109`) and `℃` (`U+2103`) decompose in the first `ccmp` lookup into the exact two-cell pair `°F` / `°C`, rendering pixel-identical to typed `°F`/`°C` regardless of ligature settings.
   - Standalone `uni2109`/`uni2103` glyphs remain in the `cmap` and fit cleanly inside one `1217`-unit cell for unshaped text environments.
-- **Coding ligatures are opt-in (default OFF):**
-  - Unlike upstream Fira Code, multi-character operator ligatures (`===`, `!==`, `=>`, `<=`, `>=`, `->`, etc.) are **off by default** so technical weather/code text stays literal.
-  - Enable them explicitly via `font-feature-settings: "dlig" 1, "ss11" 1` (or `font-variant-ligatures: discretionary-ligatures`).
+- **Coding ligatures are on by default** through `calt` (`===`, `!==`, `=>`, `<=`, `>=`, `->`, `www` and others).
+  - For literal METAR and TAF text, set `font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
+  - When `calt` is off, enable either `dlig` or `ss11` (Operator ligatures) to restore the coding ligatures.
+  - Text ligatures such as `fi`, `fl` and `Tl` are opt-in through `ss10`.
+- **Desktop TTFs:** [`dist/fonts/desktop/`](../dist/fonts/desktop/) contains `StrataMono[wght].ttf` and five static weights from Light to Bold. Choose the variable font or the static set.
+- **Nerd Font Mono TTFs:** [`dist/fonts/nerd/`](../dist/fonts/nerd/) contains the five matching static weights with single-cell icons under the family StrataMono Nerd Font Mono. The Strata outlines are covered by the [Mono OFL notice](../licenses/mono-LICENSE). The [patcher and glyph-source notices](../licenses/nerd-fonts/) are also included under `dist/licenses/nerd-fonts/`.
 - **Axes:** `wght` `300–700` (default **`400` Regular**, `StrataMono-Regular`).
 - **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`, default), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.
 - **OpenType features:**
   - **Default / automatic:** `ccmp` (includes `℉`/`℃` decomposition), `calt` (contextual positioning), `locl`
-  - **Opt-in coding ligatures:** `dlig` and `ss11` (`Operator ligatures`)
+  - **Explicit coding ligatures with `calt` off:** `dlig` and `ss11` (`Operator ligatures`)
   - **Figures & math:** `tnum` (default), `onum`, `zero`, `frac`, `numr`, `dnom`, `sups`, `subs`, `sinf`, `ordn`
   - **Stylistic sets (`ss01`–`ss11`):**
-    - `ss01` Sans-serif lowercase `r` · `ss02` Horizontal-bar `<=`/`>=` · `ss03` Et ampersand (`&`)
-    - `ss04` Lightweight `$` · `ss05` Open `@` · `ss06` Thin `\` · `ss07` Regex matching operator
+    - `ss01` Sans-serif lowercase `r` · `ss02` Horizontal-bar `<=`/`>=` · `ss03` Et ampersand and joined `&&`
+    - `ss04` Lightweight `$` · `ss05` Open `@` · `ss06` Thin `` · `ss07` Regex matching operator
     - `ss08` Gaps in `==`/`===` · `ss09` Restore `<<=`/`>>=`/`||=`/`|=` arrows · `ss10` `Tl`/`Fl`/`fi`/`fj`/`fl`/`ft` ligatures
     - `ss11` Operator ligatures
   - **Character variants (`cv01`–`cv32`):** All 32 variants carry accurate `cvParameters` UI labels (`cv01` Single-story `a`, `cv02` Single-story `g`, `cv03`–`cv06` lowercase `i`, `cv07`–`cv10` lowercase `l`, `cv11`–`cv13` zero styles, `cv14` Flat-top `3`, `cv15`–`cv16` asterisks, `cv17` Top-aligned `~`, `cv18` Filled-dot `%`, `cv19`–`cv28`/`cv32` operator alternates, `cv29` Round curly braces, `cv30` Tall vertical bar, `cv31` Round parentheses).
@@ -203,14 +206,25 @@ body {
   font-optical-sizing: auto;
 }
 
-/* Code blocks: Strata Mono defaults to Regular (400) natively. */
+/* Code blocks use the default coding ligatures and Regular (400). */
 code, pre {
   font-family: var(--font-mono);
 }
 
-/* Optional: opt-in coding ligatures in Strata Mono. */
-code.ligatures {
-  font-feature-settings: "dlig" 1, "ss11" 1;
+/* Keep raw METAR and TAF operator text literal. */
+pre.weather-report {
+  font-variant-ligatures: no-contextual;
+  /* Equivalent: font-feature-settings: "calt" 0; */
+}
+
+/* Restore coding ligatures when contextual alternates are disabled. */
+code.coding-ligatures {
+  font-feature-settings: "calt" 0, "ss11" 1;
+}
+
+/* Enable the optional text ligatures. */
+code.text-ligatures {
+  font-feature-settings: "ss10" 1;
 }
 ```
 

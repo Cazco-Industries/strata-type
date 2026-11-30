@@ -177,3 +177,16 @@ Reference documentation for release **`27.1.0.0`** (`r13-type` fonts + `r15-refi
 - [docs/fonts.md](docs/fonts.md) — Font system reference (`Strata Sans`, `Strata Sans Rounded`, `Strata Serif`, `Strata Mono`).
 - [docs/icons.md](docs/icons.md) — Icon library specification and complete 90-icon catalog (`Strata Icons`, `r15-refined`).
 - [docs/naming-review.md](docs/naming-review.md) — Audit of font names, OpenType metadata (`name`/`fvar`/`STAT`), feature labels, icon names, and `data-layer` tokens.
+
+### Strata Mono
+
+Coding ligatures are on by default. Keep raw METARs and TAFs literal with
+`font-variant-ligatures: no-contextual` or `font-feature-settings: "calt" 0`.
+Use `dlig` or `ss11` to restore coding ligatures with `calt` off. The `ss10`
+text ligatures are opt-in.
+
+Install the full-coverage variable TTF or the five static TTFs in
+[`dist/fonts/desktop/`](dist/fonts/desktop/). The five static
+[Strata Mono Nerd Font Mono TTFs](dist/fonts/nerd/) add single-cell icons.
+The release includes the [Mono OFL notice](dist/licenses/mono-LICENSE)
+and [patcher and glyph-source notices](dist/licenses/nerd-fonts/).
