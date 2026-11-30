@@ -9,7 +9,7 @@ import time
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from common import checkpoint, ROOT, ALL_FACES, CORE, ROUNDED_CORE, FORBIDDEN, candidate_faces, candidate, digest, dump
-from icons import parse_svg, validate
+from icons import parse_svg, validate, validate_filled
 
 
 def figures(path,feature):
@@ -39,6 +39,10 @@ def checked_build(cand,icons_dir=None):
             if report['faces'][face][f'{format}_sha256']!=digest(out/report['faces'][face][format]):raise ValueError(f'Changed binary: {face} {format}')
     source=Path(icons_dir).expanduser().resolve() if icons_dir else path/'icons'
     if report['icons']['source_sha256']!=digest(source):raise ValueError('Stale icon build or wrong ICONS_DIR; run make build with the same input')
+    filled_source=path/'icons-filled'
+    if not icons_dir and filled_source.is_dir():
+        if 'icons_filled' not in report or report['icons_filled']['source_sha256']!=digest(filled_source):
+            raise ValueError('Stale filled icon build; run make build')
     return path,out,report,source
 
 
@@ -80,6 +84,17 @@ def main():
     (out/'icons/typecheck.log').write_text(result.stdout+result.stderr)
     report['icons']['tsx_typecheck']='PASS' if result.returncode==0 else 'FAIL'
     if result.returncode:report['hard_failures'].append('Generated TSX typecheck failed')
+    filled_dir=out/'icons/filled'
+    if filled_dir.is_dir():
+        f_errors={}
+        for svg in sorted((filled_dir/'svg').glob('*.svg')):
+            errors=validate_filled(parse_svg(svg))
+            if errors:f_errors[svg.name]=errors
+        if f_errors:report['hard_failures'].append('Filled SVG contract failed')
+        f_res=subprocess.run(['node',str(ROOT/'node_modules/typescript/bin/tsc'),'--noEmit','--jsx','react-jsx','--target','ES2022','--module','ESNext','--moduleResolution','Bundler','--strict',*map(str,(filled_dir/'react').glob('*.tsx'))],capture_output=True,text=True)
+        (filled_dir/'typecheck.log').write_text(f_res.stdout+f_res.stderr)
+        if f_res.returncode:report['hard_failures'].append('Generated filled TSX typecheck failed')
+        report['icons_filled']={'status':'FAIL' if f_errors else 'PASS','count':len(list((filled_dir/'svg').glob('*.svg'))),'violations':f_errors,'woff2_bytes':(filled_dir/'StrataIconsFilled.woff2').stat().st_size,'tsx_typecheck':'PASS' if f_res.returncode==0 else 'FAIL'}
     inherited=any(v['coverage']['missing'] or v['interpolatable']['glyphs_with_findings'] or any(v['fontbakery']['counts'].get(k,0) for k in ['FAIL','ERROR','FATAL']) for v in report['faces'].values())
     report['quality_status']='FAIL' if inherited or report['hard_failures'] else 'PASS'
     report['seconds']=round(time.monotonic()-start,3)

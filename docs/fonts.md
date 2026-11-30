@@ -1,9 +1,9 @@
-# Strata Typeface System (`r12-type`, Release `27.0.0.0`)
+# Strata Typeface System (`r13-type`, Release `27.1.0.0`)
 
-Technical and usage reference for the finalized **Strata** variable font family (`candidates/r12-type`, packaged in [`dist/fonts/`](../dist/fonts/) at annual version **`27.0.0.0`**).
+Technical and usage reference for the finalized **Strata** variable font family (`candidates/r13-type`, packaged in [`dist/fonts/`](../dist/fonts/) at annual version **`27.1.0.0`**).
 
 > [!NOTE]
-> **Status:** Released in `Cazco-Industries/strata-type` at `v27.0.0.0`, locally built, FontBakery-gated (0 errors, 0 metadata/naming/STAT/version failures), and check-verified (`make checks` PASS). **Not yet wired into `strata-weather`** (requires a `DESIGN.md` update).
+> **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding native `Regular (400)` default + raised superscripts + cell-fitted fractions on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Locally built, **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, and check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`). **Not yet wired into `strata-weather`** (requires a `DESIGN.md` update).
 
 ---
 
@@ -11,12 +11,12 @@ Technical and usage reference for the finalized **Strata** variable font family 
 
 | Face | Family Name | Shipped Files (`dist/fonts/`) | Core WOFF2 / TTF | Full WOFF2 | Core / Full Glyphs | Core / Full Codepoints | Upstream Fork (OFL 1.1) | Target Strata-Weather Token |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| **Sans** | `Strata Sans` | `StrataSans.{woff2,ttf}` | 106 KB / 273 KB | 386 KB | 753 / 2,985 | 258 / 2,853 | Inter 4.1 | `--font-sans`, `--font-display` |
-| **Rounded** | `Strata Sans Rounded` | `StrataSansRounded.{woff2,ttf}` | 73 KB / 146 KB | 73 KB | 141 / 141 | 108 / 108 | Derived from Strata Sans | `--font-numeric` |
-| **Serif** | `Strata Serif` | `StrataSerif.{woff2,ttf}` | 282 KB / 643 KB | 634 KB | 564 / 1,482 | 258 / 937 | Source Serif 4 (4.005) | `--font-headline` |
-| **Mono** | `Strata Mono` | `StrataMono.{woff2,ttf}` | 47 KB / 104 KB | 118 KB | 677 / 2,166 | 258 / 1,609 | Fira Code 6.2 | `--font-mono` (code/data) |
+| **Sans** | `Strata Sans` | `StrataSans.{woff2,ttf}` | 111.6 KiB / 283.5 KiB | 413.0 KiB | 751 / 2,985 | 258 / 2,853 | Inter 4.1 | `--font-sans`, `--font-display` |
+| **Rounded** | `Strata Sans Rounded` | `StrataSansRounded.{woff2,ttf}` | 99.4 KiB / 218.5 KiB | 99.3 KiB | 213 / 213 | 147 / 147 | Derived from Strata Sans | `--font-numeric` |
+| **Serif** | `Strata Serif` | `StrataSerif.{woff2,ttf}` | 289.9 KiB / 661.1 KiB | 649.7 KiB | 565 / 1,483 | 258 / 937 | Source Serif 4 (4.005) | `--font-headline` |
+| **Mono** | `Strata Mono` | `StrataMono.{woff2,ttf}` | 61.9 KiB / 137.5 KiB | 161.3 KiB | 672 / 2,166 | 258 / 1,609 | Fira Code 6.2 | `--font-mono` (code/data) |
 
-All four faces are **upright variable TrueType/WOFF2 fonts** stamped with `head.fontRevision = 27.000` and `name` ID 5 = `Version 27.000;27.0.0.0`. All outline and metadata edits are generated deterministically from `candidates/baseline/fonts/` by `candidates/r12-type/transforms/`.
+All four faces are **upright variable TrueType/WOFF2 fonts** stamped with `head.fontRevision = 27.010` and `name` ID 5 = `Version 27.010;27.1.0.0`, and all four default natively to **`Regular` (`wght=400`)**. All outline and metadata edits are generated deterministically from `candidates/baseline/fonts/` by `candidates/r13-type/transforms/`.
 
 ---
 
@@ -29,14 +29,12 @@ Measured at each face's default variable location (UPM-normalized values from `m
 | **Strata Sans** | 2048 | `0.5459` (1118) | `0.7275` (1490) | `0.9688 / −0.2412 / 0` | `0.9688 / −0.2412 / 0` | `1.1260 / 0.3447` | `100–900` (default `400`) | `8–32` (default `14`) |
 | **Strata Sans Rounded** | 2048 | `0.5459` (1118) | `0.7275` (1490) | `0.9688 / −0.2412 / 0` | `0.9688 / −0.2412 / 0` | `1.1260 / 0.3447` | `100–900` (default `400`) | `8–32` (default `14`) |
 | **Strata Serif** | 1000 | `0.5390` (539) | `0.7300` (730) | `0.9690 / −0.2410 / 0` | `0.9690 / −0.2410 / 0` | `1.1300 / 0.3660` | `200–900` (default `400`) | `8–60` (default `20`) |
-| **Strata Mono** | 1950 | `0.5462` (1065) | `0.7144` (1393) | `0.9687 / −0.2410 / 0` | `0.9687 / −0.2410 / 0` | `1.2482 / 0.5200` | `300–700` (default `300`*) | — |
-
-\* `Strata Mono` has its `wght` axis default at `300` (Light); explicitly specify `font-weight: 400` in CSS for standard body/code weight.
+| **Strata Mono** | 1950 | `0.5462` (1065) | `0.7144` (1393) | `0.9687 / −0.2410 / 0` | `0.9687 / −0.2410 / 0` | `1.2482 / 0.5200` | `300–700` (default `400`) | — |
 
 **Cross-face alignment guarantees (`make checks` PASS):**
 - **Line box parity:** Typographic ascender (`~0.969 em`), descender (`~−0.241 em`), and line gap (`0`) match across all four faces so mixed-face lines stay vertically aligned without shifting line height.
 - **Default tabular figures:** All four faces default to **tabular (equal-width) figures** across every tested axis location (`make checks`: Sans 21 locations PASS, Rounded 15 PASS, Mono 5 PASS, Serif 30 tabular INFO).
-- **Regular vs. Rounded width parity:** At 96 px / weight 400, `Strata Sans` and `Strata Sans Rounded` match shaped ink width to `+0.000%` on `104°F`, `72°`, `18:30`, and `−3°`.
+- **Regular vs. Rounded width parity:** At 96 px / weight 400, `Strata Sans` and `Strata Sans Rounded` match shaped ink width within the `1%` gate across all 10 weather-telemetry strings (`+0.000%` on `104°F`, `72°`, `18:30`, `−3°`, `½–¾`, `1⁄2 in`, `12 mph ↗`, and `2.4 m/s²`; `-0.180%` on `38°53′N 77°02″W`; `-0.400%` on `↑3° ↓2°`).
 
 ---
 
@@ -78,13 +76,13 @@ Primary interface, label, body, and UI display typeface.
 
 Dedicated rounded numeric face for standalone temperatures, clock times, gauges, and metric readouts (the role SF Rounded plays in Strata-Weather).
 
-- **Design character:** Built deterministically from the finished `Strata Sans` masters (all 9 masters: Caption/Text/Display × Thin/Regular/Black) using a rounded pen on corners, joins, and terminals, with slightly rounder hero figure bowls (`0–9`, `°`, `%`, `.`, `:`) while keeping **exact advance-width and kerning parity** with `Strata Sans`.
-- **Coverage (108 codepoints / 141 glyphs — identical in core and full builds):**
+- **Design character:** Built deterministically from the finished `Strata Sans` masters (all 9 masters: Caption/Text/Display × Thin/Regular/Black) using a rounded pen on corners, joins, and terminals (plus a dedicated sharp-crotch / `0.35×`-tip arrow pen preventing diagonal crossings), with slightly rounder hero figure bowls (`0–9`, `°`, `%`, `.`, `:`) while keeping **exact advance-width and kerning parity** with `Strata Sans`.
+- **Coverage (147 codepoints / 213 glyphs including `.notdef` — identical in core and full builds):**
   - Full printable **Basic Latin ASCII** (`U+0020`–`U+007E`: digits, uppercase/lowercase letters, punctuation, operators — supports unit labels like `mph`, `inHg`, `AM`/`PM`, `NNW` alongside numbers without font fallback).
-  - **13 weather & typographic extras:** `NBSP` (`U+00A0`), `°` (`U+00B0`), `±` (`U+00B1`), `¼` (`U+00BC`), `½` (`U+00BD`), `¾` (`U+00BE`), figure space (`U+2007`), punctuation space (`U+2008`), thin space (`U+2009`), fraction slash `⁄` (`U+2044`), `℃` (`U+2103`), `℉` (`U+2109`), true minus `−` (`U+2212`).
-- **Axes:** `opsz` `8–32` (default `14`), `wght` `100–900` (default `400`).
+  - **52 weather-telemetry & typographic extras:** spaces (`NBSP`, figure space, punctuation space, thin space, narrow NBSP), separators & dashes (`·`, `•`, `‒`, `–`, `—`, `…`), temperature, units & math (`°`, `℉`, `℃`, `µ`, `−`, `±`, `×`, `÷`, `‰`, `⁄`), coordinates (`′`, `″`), full superscript digits (`⁰`, `¹`, `²`, `³`, `⁴`, `⁵`, `⁶`, `⁷`, `⁸`, `⁹`), vulgar fractions (`¼`, `½`, `¾`, `⅓`, `⅔`, `⅛`, `⅜`, `⅝`, `⅞`) plus 20 `.numr`/`.dnom` fraction digits for automatic `frac` around `U+2044`, and all 10 wind/trend arrows (`← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`).
+- **Axes:** `opsz` `8–32` (default `14`, `"Optical Size"`), `wght` `100–900` (default `400`).
 - **Named instances (9 unique):** `Thin` through `Black` (`StrataSansRounded-Thin`..`StrataSansRounded-Black`) at `opsz=14`. `STAT` table carries 10 axis values (`Text` + all 9 weights).
-- **OpenType features:** `calt` (carries `colon.fig` and `hyphen.fig`), `case`, `cv08` (bare `I`), `kern`, `pnum`, `salt`, `ss09` (`Upper-case i without serifs`), `tnum` (default), `zero` (slashed zero).
+- **OpenType features:** `calt` (carries `colon.fig` and `hyphen.fig`), `case`, `cv08` (`Upper-case I without serifs`), `dnom`, `frac` (automatic around `U+2044`), `kern`, `numr`, `pnum`, `salt`, `ss09` (`Upper-case I without serifs`), `tnum` (default), `zero` (slashed zero).
 
 ---
 
@@ -92,13 +90,14 @@ Dedicated rounded numeric face for standalone temperatures, clock times, gauges,
 
 Editorial serif for the Today answer line, page titles, Radar answer line, and forecaster ledes (the role New York plays in Strata-Weather).
 
-- **Design character:** Scaled `1.09×` from Source Serif 4 to match `Strata Sans` cap height, with raised x-height, trimmed display ascenders/descenders so 48 px multi-line headlines stay clear of line-contact collisions, stroke color matched to `Strata Sans`, a smooth single-cubic `?`/`¿` hook taper, and strengthened caption hairlines.
-- **9–13 px monotonic caption fade (`r12-type`):**
+- **Design character:** Scaled `1.09×` from Source Serif 4 to match `Strata Sans` cap height, with raised x-height, trimmed display ascenders/descenders so 48 px multi-line headlines stay clear of line-contact collisions, stroke color matched to `Strata Sans`, a smooth single-cubic `?`/`¿` hook taper, strengthened caption hairlines, `0` interpolation kinks across all masters and fade layers, and variable `GDEF` ligature carets across all 9 `liga` ligatures.
+- **9–13 px monotonic caption fade & caption `f`-ligature release (`r12-type` / `r13-type`):**
   - Caption masters (`opsz=8`) open right sidebearings by `+149` units so small 9–10 px text keeps ≥ 2 raster px clearance between adjacent characters at 2×.
+  - A GSUB `FeatureVariations` rule (`f → f.noliga` at `opsz 8–11.5 px`) disables tight `f`-ligatures (`fi`, `fl`, `ff`, `ffi`, `ffl`) at caption sizes (`9–11 px`) so caption words like `after`, `drifting`, `office`, and `flurry` stay evenly spaced, while preserving kerning, marks, and all 9 `liga` ligatures + `GDEF` carets from `12 px` through `60 px`.
   - Two sparse glyph-only fade layers (`fade.12` at 12 px / `+11` units, `fade.13` at 13 px / `0` units) guarantee that CSS set width rises monotonically at every whole pixel from 9 to 13 px while keeping `13–60 px` identical to `r11-type`.
-- **Axes:** `wght` `200–900` (default `400`), `opsz` `8–60` (default `20`).
-- **Named instances (30 unique):** 5 optical bands (`Caption` at `opsz=8`, `SmText` at `opsz=16`, default Text at `opsz=20`, `Subhead` at `opsz=32`, `Display` at `opsz=60`) × 6 weights (`ExtraLight`, `Light`, `Regular`/base, `Semibold`, `Bold`, `Black`). Default binary name is `Strata Serif Regular` (`StrataSerif-Regular`), and `STAT` aligns on `SmText` (all combinations ≤ 31 chars).
-- **OpenType features:** `tnum` (default), `pnum`, `lnum` (lining, default), `onum` (oldstyle), `zero`, `frac`, `numr`, `dnom`, `sups`, `subs`, `sinf`, `ordn`, `smcp`, `c2sc`, `case`, `ccmp`, `liga`, `locl`, `aalt`, `kern`, `mark`, `mkmk`.
+- **Axes:** `wght` `200–900` (default `400`), `opsz` `8–60` (default `20`, `"Optical Size"`).
+- **Named instances (30 unique):** 5 optical bands (`Caption` at `opsz=8`, `SmText` at `opsz=16`, default Text at `opsz=20`, `Subhead` at `opsz=32`, `Display` at `opsz=60`) × 6 weights (`ExtraLight`, `Light`, `Regular`/base, `SemiBold`, `Bold`, `Black`). Default binary name is `Strata Serif Regular` (`StrataSerif-Regular`), `STAT` aligns on `SmText` and `SemiBold` (all combinations ≤ 31 chars), and `STAT` `ital` marks upright-only (`0`) without linking a nonexistent Italic style.
+- **OpenType features:** `tnum` (default), `pnum`, `lnum` (lining, default), `onum` (oldstyle), `zero`, `frac`, `numr`, `dnom`, `sups`, `subs`, `sinf`, `ordn`, `smcp`, `c2sc`, `case`, `ccmp`, `liga` (with `GDEF` carets; `f`-ligatures auto-released at `opsz 8–11.5`), `locl`, `aalt`, `kern`, `mark`, `mkmk`.
 
 ---
 
@@ -106,15 +105,15 @@ Editorial serif for the Today answer line, page titles, Radar answer line, and f
 
 Monospace face for code, terminal output, METARs, raw forecaster discussions, and structured numeric tables.
 
-- **Design character:** Squared, technical character (`1217`-unit cell on `1950` UPM, `0.6241 em` advance) matched to `Strata Sans` x-height and vertical metrics, with squared dots, axis-cut terminals, distinct dash lengths (hyphen `609`, minus `913`, en dash `1079`), separate plus glyphs in `++`/`+++`, and closed-ring `@`, conventional `&`, and dotted `0` as defaults.
+- **Design character:** Strict single-width squared monospace (`1217`-unit cell on `1950` UPM, `0.6241 em` advance, `advanceWidthMax = 1217`, `numberOfHMetrics = 1` in core) matched to `Strata Sans` x-height and vertical metrics, with squared dots, axis-cut terminals, distinct dash lengths (hyphen `609`, minus `913`, en dash `1079`), separate plus glyphs in `++`/`+++`, true-height superscripts (`¹²³⁰⁴⁵⁶⁷⁸⁹`, `y/cap 0.62..1.09`), cell-fitted vulgar fractions (`½ ¼ ¾ ⅓ ⅔ ⅛ ⅜ ⅝ ⅞`, zero overhang or adjacent collision across `300–700`), and closed-ring `@`, conventional `&`, and dotted `0` as defaults.
 - **Temperature unit shaping (`ccmp`, default ON):**
   - `℉` (`U+2109`) and `℃` (`U+2103`) decompose in the first `ccmp` lookup into the exact two-cell pair `°F` / `°C`, rendering pixel-identical to typed `°F`/`°C` regardless of ligature settings.
   - Standalone `uni2109`/`uni2103` glyphs remain in the `cmap` and fit cleanly inside one `1217`-unit cell for unshaped text environments.
 - **Coding ligatures are opt-in (default OFF):**
   - Unlike upstream Fira Code, multi-character operator ligatures (`===`, `!==`, `=>`, `<=`, `>=`, `->`, etc.) are **off by default** so technical weather/code text stays literal.
   - Enable them explicitly via `font-feature-settings: "dlig" 1, "ss11" 1` (or `font-variant-ligatures: discretionary-ligatures`).
-- **Axes:** `wght` `300–700` (default `300`).
-- **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.
+- **Axes:** `wght` `300–700` (default **`400` Regular**, `StrataMono-Regular`).
+- **Named instances (5 unique):** `Light` (`300`), `Regular` (`400`, default), `Medium` (`500`), `SemiBold` (`600`), `Bold` (`700`), with matching 5-entry `STAT` table.
 - **OpenType features:**
   - **Default / automatic:** `ccmp` (includes `℉`/`℃` decomposition), `calt` (contextual positioning), `locl`
   - **Opt-in coding ligatures:** `dlig` and `ss11` (`Operator ligatures`)
@@ -124,7 +123,7 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
     - `ss04` Lightweight `$` · `ss05` Open `@` · `ss06` Thin `\` · `ss07` Regex matching operator
     - `ss08` Gaps in `==`/`===` · `ss09` Restore `<<=`/`>>=`/`||=`/`|=` arrows · `ss10` `Tl`/`Fl`/`fi`/`fj`/`fl`/`ft` ligatures
     - `ss11` Operator ligatures
-  - **Character variants (`cv01`–`cv32`):** Individual glyph and operator alternates.
+  - **Character variants (`cv01`–`cv32`):** All 32 variants carry accurate `cvParameters` UI labels (`cv01` Single-story `a`, `cv02` Single-story `g`, `cv03`–`cv06` lowercase `i`, `cv07`–`cv10` lowercase `l`, `cv11`–`cv13` zero styles, `cv14` Flat-top `3`, `cv15`–`cv16` asterisks, `cv17` Top-aligned `~`, `cv18` Filled-dot `%`, `cv19`–`cv28`/`cv32` operator alternates, `cv29` Round curly braces, `cv30` Tall vertical bar, `cv31` Round parentheses).
 
 ---
 
@@ -132,20 +131,20 @@ Monospace face for code, terminal output, METARs, raw forecaster discussions, an
 
 ### Core Subset (`dist/fonts/core/`)
 
-**258 codepoints** for Sans, Serif, and Mono (**108 codepoints** for Rounded):
+**258 codepoints** for Sans, Serif, and Mono (**147 codepoints** for Rounded):
 - **Basic Latin (`U+0020`–`U+007E`)** — ASCII letters, digits, punctuation, operators
-- **Latin-1 Supplement (`U+00A0`–`U+00FF`)** — accented Latin, `°`, `±`, `¹ ² ³`, `¼ ½ ¾`, `×`, `÷`, currency & punctuation
+- **Latin-1 Supplement (`U+00A0`–`U+00FF`)** — accented Latin, `°`, `±`, `µ`, `¹ ² ³`, `¼ ½ ¾`, `×`, `÷`, currency & punctuation
 - **Typographic spaces & punctuation (`U+2000`–`U+200A`, `U+2010`–`U+2015`, `U+2018`–`U+201E`, `U+2022`, `U+2026`, `U+202F`, `U+2030`, `U+2032`–`U+2033`, `U+2044`)**
 - **Superscripts (`U+2070`–`U+2079`, excluding unassigned `U+2072`/`U+2073`)**
 - **Weather & math symbols (`U+2103` `℃`, `U+2109` `℉`, `U+2212` `−`)**
-- **Arrows (`U+2190`–`U+2199`)** — 8 wind/trend arrows (`← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`)
+- **Arrows (`U+2190`–`U+2199`)** — 10 wind/trend arrows (`← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`)
 - **Vulgar fractions (`U+2150`–`U+215E`)**
 
 All OpenType layout features and their substitution glyph closures are preserved in core subsets.
 
 ### Full Build (`dist/fonts/full/`)
 
-Ships complete variable WOFF2 builds covering every exported glyph from the UFO masters (Sans: 2,853 codepoints; Serif: 937 codepoints; Mono: 1,609 codepoints; Rounded: 108 codepoints).
+Ships complete variable WOFF2 builds covering every exported glyph from the UFO masters (Sans: 2,853 codepoints; Serif: 937 codepoints; Mono: 1,609 codepoints; Rounded: 147 codepoints). Note that the unsubsetted upstream full sets inherit `case_mapping` findings from Inter 4.1 (`12` missing Croatian/digraph case pairs such as `U+01C6 → U+01C4`) and Source Serif 4 (`5` missing Greek case pairs such as `U+03D7 → U+03CF`); Full Sans `uni0488`/`uni0489` GDEF mark classifications are fixed in `r13-type`.
 
 ---
 
@@ -204,10 +203,9 @@ body {
   font-optical-sizing: auto;
 }
 
-/* Code blocks: set weight 400 explicitly (Mono's axis default is 300). */
+/* Code blocks: Strata Mono defaults to Regular (400) natively. */
 code, pre {
   font-family: var(--font-mono);
-  font-weight: 400;
 }
 
 /* Optional: opt-in coding ligatures in Strata Mono. */
@@ -223,13 +221,13 @@ code.ligatures {
 
 ## Verification & Attribution
 
-FontBakery universal results for `27.0.0.0` (`make gate CAND=r12-type`, network skipped):
+FontBakery universal results for core `27.1.0.0` binaries (`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict`, `quality_status: PASS`, network skipped):
 
-| Face | Pass | Warn | Fail | Error | Notes |
-| --- | ---: | ---: | ---: | ---: | --- |
-| **Strata Sans** | 95 | 4 | 3 | 0 | Remaining FAILs are inherited upstream outlines/unhinted `prep` only (`nested_components`, `transformed_components`, `smart_dropout`). |
-| **Strata Sans Rounded** | 100 | 0 | 1 | 0 | Remaining FAIL is unhinted `prep` only (`smart_dropout`). |
-| **Strata Serif** | 98 | 5 | 2 | 0 | Remaining FAILs are inherited `nested_components` and unhinted `prep` (`smart_dropout`). |
-| **Strata Mono** | 92 | 6 | 4 | 0 | Remaining FAILs are inherited upstream script tags (`zinh`/`zyyy`), components, and `smart_dropout`. |
+| Face | Pass | Warn | Fail | Error | Interpolation Findings | Notes |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **Strata Sans** | 101 | 1 | 0 | 0 | 0 | Only remaining WARN is `soft_hyphen` (`U+00AD`, included in Latin-1 core subset). |
+| **Strata Sans Rounded** | 101 | 0 | 0 | 0 | 0 | Zero warnings, zero failures, zero errors. |
+| **Strata Serif** | 102 | 3 | 0 | 0 | 0 | Remaining WARNs are intentional `opsz=20` Text master, upright-only `STAT` `ital` value (no dangling Italic link), and `soft_hyphen`. |
+| **Strata Mono** | 98 | 4 | 0 | 0 | 0 | Remaining WARNs are inherited Fira Code `1950` UPM, `hhea.numberOfHMetrics = 1`, `soft_hyphen`, and legacy >31-char ligature glyph names. |
 
 When distributing any compiled binary, bundle the verbatim notices in [`dist/licenses/`](../dist/licenses/) (`sans-LICENSE.txt`, `serif-sources-LICENSE.md`, `mono-LICENSE`, and `*-{COPYRIGHT,OFL}.txt`).

@@ -71,11 +71,15 @@ def ensure_stat(font):
         return
     names = font['name']
     if 'STAT' in font and font['STAT'].table.AxisValueArray and font['STAT'].table.AxisValueArray.AxisValue:
-        # Align Serif STAT optical band naming with fvar ("SmText") to stay <= 31 chars.
+        # Align Serif STAT naming with fvar ("SmText" <= 31 chars, "SemiBold" casing).
         stat_name_ids = {av.ValueNameID for av in font['STAT'].table.AxisValueArray.AxisValue}
         for n in names.names:
-            if n.nameID in stat_name_ids and n.toUnicode() == 'SmallText':
-                n.string = 'SmText'.encode(n.getEncoding(), errors='replace')
+            if n.nameID in stat_name_ids:
+                val = n.toUnicode()
+                if val == 'SmallText':
+                    n.string = 'SmText'.encode(n.getEncoding(), errors='replace')
+                elif val == 'Semibold':
+                    n.string = 'SemiBold'.encode(n.getEncoding(), errors='replace')
         return
     from fontTools.otlLib.builder import buildStatTable
     weight_labels = {

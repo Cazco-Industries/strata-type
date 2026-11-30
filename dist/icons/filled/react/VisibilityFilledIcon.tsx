@@ -1,0 +1,3 @@
+// ISC and MIT notices accompany this component set.
+import type { SVGProps } from "react";
+export function VisibilityFilledIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M1.69 11.52 Q5.64 4.81 12 4.81 Q18.36 4.81 22.31 11.52 Q22.59 12 22.31 12.48 Q18.36 19.19 12 19.19 Q5.64 19.19 1.69 12.48 Q1.41 12 1.69 11.52 Z M7.9 12 C7.9 14.26 9.74 16.1 12 16.1 C14.26 16.1 16.1 14.26 16.1 12 C16.1 9.74 14.26 7.9 12 7.9 C9.74 7.9 7.9 9.74 7.9 12 Z M9.85 12 C9.85 10.81 10.81 9.85 12 9.85 C13.19 9.85 14.15 10.81 14.15 12 C14.15 13.19 13.19 14.15 12 14.15 C10.81 14.15 9.85 13.19 9.85 12 Z" fill="currentColor" /></svg>; }

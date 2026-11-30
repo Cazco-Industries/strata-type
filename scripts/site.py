@@ -27,6 +27,7 @@ import datetime as dt
 import fcntl
 import hashlib
 import html
+import importlib.util
 import io
 import json
 import os
@@ -166,9 +167,18 @@ def type_dirs(root: Path) -> list[Path]:
     return numbered(root, r'r(\d+)-type') + [root / n for n in OLDER_TYPE if (root / n).is_dir()]
 
 
-def icon_dirs(root: Path) -> list[Path]:
-    dirs = [p for p in numbered(root, r'r(\d+)-icons') if (p / 'icons').is_dir()]
-    return dirs + [root / n for n in OLDER_ICONS if (root / n / 'icons').is_dir()]
+def icon_dirs(root: Path) -> list[tuple[str, Path]]:
+    entries: list[tuple[str, Path]] = []
+    refined = REPO / 'candidates' / 'r13-type'
+    if (refined / 'icons').is_dir():
+        entries.append(('r15-refined', refined))
+    for p in numbered(root, r'r(\d+)-icons'):
+        if (p / 'icons').is_dir():
+            entries.append((p.name, p))
+    for n in OLDER_ICONS:
+        if (root / n / 'icons').is_dir():
+            entries.append((n, root / n))
+    return entries
 
 
 def scan_type(path: Path, now: float) -> dict | None:
@@ -191,7 +201,7 @@ def scan_type(path: Path, now: float) -> dict | None:
     }
 
 
-def scan_icons(path: Path, now: float) -> dict | None:
+def scan_icons(entry_id: str, path: Path, now: float) -> dict | None:
     d = path / 'icons'
     svgs = sorted(d.glob('*.svg'))
     if not svgs:
@@ -204,7 +214,7 @@ def scan_icons(path: Path, now: float) -> dict | None:
         problems.append(f'icon set touched {int(now - touched)} s ago ({who}); waiting for {SETTLE} s of quiet')
         recent = True
     return {
-        'id': path.name, 'path': path, 'svgs': svgs, 'layer_file': layer_file if layer_file.is_file() else None,
+        'id': entry_id, 'path': path, 'svgs': svgs, 'layer_file': layer_file if layer_file.is_file() else None,
         'sig': content_sig(inputs, path), 'newest': max(p.stat().st_mtime for p in svgs),
         'problems': problems, 'recent': recent,
     }
@@ -556,14 +566,24 @@ def generate(type_root: Path, icon_root: Path, out: Path, force: bool) -> str:
     out.mkdir(parents=True, exist_ok=True)
     state = load_state(out)
     type_scans = [s for s in (scan_type(p, now) for p in type_dirs(type_root)) if s]
-    icon_scans = [s for s in (scan_icons(p, now) for p in icon_dirs(icon_root)) if s]
-    code_sig = sha(TEMPLATE.read_bytes() + Path(__file__).read_bytes())
+    icon_scans = [s for s in (scan_icons(eid, p, now) for eid, p in icon_dirs(icon_root)) if s]
+    code_bytes = TEMPLATE.read_bytes() + Path(__file__).read_bytes()
+    iconography_script = REPO / 'scripts' / 'build_iconography_page.py'
+    if iconography_script.is_file():
+        code_bytes += iconography_script.read_bytes()
+    code_sig = sha(code_bytes)
+    filled_dir = REPO / 'candidates' / 'r13-type' / 'icons-filled'
+    filled_sig = content_sig(list(filled_dir.glob('*.svg')), filled_dir) if filled_dir.is_dir() else ''
     fingerprint = sha(json.dumps({
         'v': STATE_VERSION, 'code': code_sig,
         'type': [(s['id'], s['sig']) for s in type_scans],
         'icons': [(s['id'], s['sig']) for s in icon_scans],
+        'icons_filled': filled_sig,
     }).encode())
-    outputs_exist = all((out / n).is_file() for n in ('index.html', 'data.js', 'stamp.js', 'fonts/_tofu/StrataTofu.ttf'))
+    expected_outputs = ['index.html', 'data.js', 'stamp.js', 'fonts/_tofu/StrataTofu.ttf']
+    if iconography_script.is_file() and filled_dir.is_dir():
+        expected_outputs.extend(['symbols.html', 'symbols-data.js'])
+    outputs_exist = all((out / n).is_file() for n in expected_outputs)
     if not force and outputs_exist and state.get('fingerprint') == fingerprint:
         return 'unchanged'
 
@@ -603,6 +623,13 @@ def generate(type_root: Path, icon_root: Path, out: Path, force: bool) -> str:
     atomic_write(out / 'data.js', 'window.STRATA_SITE = ' + json.dumps(payload, ensure_ascii=True, separators=(',', ':')) + ';\n')
     atomic_write(out / 'stamp.js', f'window.__strataStamp && window.__strataStamp({json.dumps(generated_at)});\n')
     atomic_write(out / 'index.html', TEMPLATE.read_text(encoding='utf-8'))
+
+    if iconography_script.is_file() and filled_dir.is_dir():
+        spec = importlib.util.spec_from_file_location('build_iconography_page', iconography_script)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.build_page(out)
 
     # A build that is only waiting to settle must be retried on the next run;
     # one that is stuck (missing faces) waits for its files to change.

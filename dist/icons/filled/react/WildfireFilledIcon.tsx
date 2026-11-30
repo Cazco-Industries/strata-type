@@ -1,0 +1,3 @@
+// ISC and MIT notices accompany this component set.
+import type { SVGProps } from "react";
+export function WildfireFilledIcon(props: SVGProps<SVGSVGElement>) { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><g data-layer="heat"><path d="M14.14 1.81 Q20.44 7.69 20.44 14 Q20.44 17.49 17.97 19.97 Q15.49 22.44 12 22.44 Q8.51 22.44 6.03 19.97 Q3.56 17.49 3.56 14 Q3.56 9.36 6.54 5.89 Q6.79 5.6 7.18 5.57 Q7.57 5.54 7.86 5.79 Q8.15 6.04 8.18 6.42 Q8.44 9.54 9.77 10.31 Q9.76 5.25 12.8 1.87 Q13.06 1.58 13.45 1.56 Q13.84 1.54 14.13 1.8 Q14.13 1.81 14.14 1.81 Z M12.25 18.5 C13.7 18.5 14.6 17.3 14.4 15.8 C14.2 14.4 13.2 13.4 12.2 12.3 C11.2 13.4 10.2 14.3 10 15.6 C9.75 17.2 10.6 18.5 12.25 18.5 Z" fill="currentColor" /></g></svg>; }

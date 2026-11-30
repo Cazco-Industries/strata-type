@@ -25,6 +25,9 @@ candidates/r1-type/fonts/
 candidates/r1-type/transforms/__pycache__/
 # Owner specimen site: regenerated from build/ and the icon work dirs.
 site/
+# draw-icons build outputs (canonical sources live in icons/source/ + icons/layers.json;
+# layered candidate SVGs live in candidates/r12-type/icons/).
+icons/*.svg
 candidates/r2-type/fonts/
 candidates/r3-type/fonts/
 candidates/r3-type/transforms/__pycache__/

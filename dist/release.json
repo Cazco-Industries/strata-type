@@ -1,60 +1,67 @@
 {
-  "version": "27.0.0.0",
-  "opentypeRevision": "27.000",
-  "typeCandidate": "r12-type",
-  "iconSet": "r15-icons",
+  "version": "27.1.0.0",
+  "opentypeRevision": "27.010",
+  "typeCandidate": "r13-type",
+  "iconSet": "r15-refined",
   "fonts": {
     "sans": {
       "coreWoff2": "fonts/core/StrataSans.woff2",
-      "coreWoff2Bytes": 108628,
-      "coreWoff2Sha256": "ec420d3ae41927d1778bfd38d17a7b7e57046534433a1c540beaadd5d2cb80e7",
+      "coreWoff2Bytes": 114244,
+      "coreWoff2Sha256": "2119cd9d2be6b9e6b30b1e735210648f31cfc114cb736574625518321e22bbab",
       "coreTtf": "fonts/core/StrataSans.ttf",
-      "coreTtfBytes": 279352,
-      "coreTtfSha256": "eae9d1640b9c6cc07512c340afbc8a76868f180f7a6083923d2785e7a6ddb0c1",
+      "coreTtfBytes": 290324,
+      "coreTtfSha256": "3bbf5943b5d9ad943a55fccaf5fd7adefa07c328587deb8ed5e9396f4a0030ff",
       "fullWoff2": "fonts/full/StrataSans.woff2",
-      "fullWoff2Bytes": 395484,
-      "fullWoff2Sha256": "31df09099fb4d51724eb9c202a5f8207b86b6467bf3d17c2017daae4fbe14156"
+      "fullWoff2Bytes": 422960,
+      "fullWoff2Sha256": "62d47e42d689bcd7f40eaa62d306ea48f02553e7cf52cbe50b6b9c1c8daeae18"
     },
     "serif": {
       "coreWoff2": "fonts/core/StrataSerif.woff2",
-      "coreWoff2Bytes": 289164,
-      "coreWoff2Sha256": "de5ac6544531ddfb7578b5a6d920900f775616e951d00e7eaffa09f33f78b78e",
+      "coreWoff2Bytes": 296820,
+      "coreWoff2Sha256": "3a0e2bcfa22e696990a34f4cd0c85c4936e4bea2ee44a3d94d86136f66b586a5",
       "coreTtf": "fonts/core/StrataSerif.ttf",
-      "coreTtfBytes": 658696,
-      "coreTtfSha256": "658904122d1465ccb7f67e889b18b56d63e5b79817c05b6beb87463d588cd4df",
+      "coreTtfBytes": 676960,
+      "coreTtfSha256": "a08a6bb7150d62b13e0a431dea9a55f5ed7d529899c62954611c4c00634ddaea",
       "fullWoff2": "fonts/full/StrataSerif.woff2",
-      "fullWoff2Bytes": 648928,
-      "fullWoff2Sha256": "8b547e25361a84952946ce9060505ebe48b07132e67bf041863f390f4322a1eb"
+      "fullWoff2Bytes": 665284,
+      "fullWoff2Sha256": "148d91db5fb0bda119429a5e298727b0ce5cdfa01b319e5f8fcaad120b15b79c"
     },
     "mono": {
       "coreWoff2": "fonts/core/StrataMono.woff2",
-      "coreWoff2Bytes": 47884,
-      "coreWoff2Sha256": "59e86a4251822ada36399b5a17b01935e8645ce3ab6f7130806654b0712de965",
+      "coreWoff2Bytes": 63412,
+      "coreWoff2Sha256": "6c03d92ea799654ebf239d2e7e3a990f8afa22d6b185321071a1dd36793a89d2",
       "coreTtf": "fonts/core/StrataMono.ttf",
-      "coreTtfBytes": 106996,
-      "coreTtfSha256": "49d379e38cb9e3473cf1f620e4b2bdfc4e30833966769be704c6b1cf65a161dd",
+      "coreTtfBytes": 140804,
+      "coreTtfSha256": "feea4a211c6f76549ae37e395d2911c63ce7f744662ccc02e4257cf79c2be82c",
       "fullWoff2": "fonts/full/StrataMono.woff2",
-      "fullWoff2Bytes": 120900,
-      "fullWoff2Sha256": "2423de73935a2b92a0caf4d505414b63e1e3d87a361a8010f742c9e895a5be50"
+      "fullWoff2Bytes": 165208,
+      "fullWoff2Sha256": "1c552aa8388f168d79dd5a53d740cc9ce7f2ec4fd29f13aa17a88c1c4f8a4d88"
     },
     "sans-rounded": {
       "coreWoff2": "fonts/core/StrataSansRounded.woff2",
-      "coreWoff2Bytes": 74688,
-      "coreWoff2Sha256": "f5a8503dad6f4f2e341538b4d814814f330ab33a004c22b85fb50abadebc7f4a",
+      "coreWoff2Bytes": 101768,
+      "coreWoff2Sha256": "de215def6b6d9a19d3b2e6d62b7bd39658313f1b748cf2e98e094900026140b4",
       "coreTtf": "fonts/core/StrataSansRounded.ttf",
-      "coreTtfBytes": 149020,
-      "coreTtfSha256": "ca3de483c3701918ca27019973a8178b07aeb4d8e3377debd7be96a18fb85b8e",
+      "coreTtfBytes": 223704,
+      "coreTtfSha256": "47122dcb3ea35d115035d01497749122c2fb6fd5a6866ebbb86e49b42d848108",
       "fullWoff2": "fonts/full/StrataSansRounded.woff2",
-      "fullWoff2Bytes": 74476,
-      "fullWoff2Sha256": "ca1d5f76665770b813330f1d37fd29559a3de82e4545d05d1c24f5f04f069e9b"
+      "fullWoff2Bytes": 101704,
+      "fullWoff2Sha256": "e6f2b4118fde9aa65f788a21212df25fa52c622731ada060bc4ada531f990b54"
     }
   },
   "icons": {
-    "count": 71,
+    "count": 90,
     "strokeWidth": 1.875,
     "woff2": "icons/StrataIcons.woff2",
-    "woff2Bytes": 8104,
-    "woff2Sha256": "5f6b7b93a41955f18896746637fdf772ba12c2cc578a7ab05d27c72a55a5b656",
+    "woff2Bytes": 9128,
+    "woff2Sha256": "1288f99b60e3aeecd0f75fdd3f59fe4b9c8d19bce4e9e5490cf7496e2192b500",
     "manifest": "icons/manifest.json"
+  },
+  "iconsFilled": {
+    "count": 90,
+    "woff2": "icons/filled/StrataIconsFilled.woff2",
+    "woff2Bytes": 7432,
+    "woff2Sha256": "90a7933e95846d21876e9992e48e390d7f02140c50541bb920ac729444b1b78e",
+    "manifest": "icons/filled/manifest.json"
   }
 }
