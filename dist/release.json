@@ -71,28 +71,28 @@
       "nerd": [
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Light.ttf",
-          "bytes": 2617104,
-          "sha256": "a5ac7162c89f6a6b97dc1df5b57732f37b9e27817789ad142c124c0abaf73188"
+          "bytes": 2621216,
+          "sha256": "ecc2c320e56777977eb83655aef585039fdf843ccdbb57c44fd68f38002d50d2"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Regular.ttf",
-          "bytes": 2616960,
-          "sha256": "7035bd2d4182e4fbc57505980228923cc4b21571664c1b542e53b3d209d64b66"
+          "bytes": 2621072,
+          "sha256": "fd37516fba9658fd668b94e14b5c08e0d3fa960567950538f321c0e934879db3"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Medium.ttf",
-          "bytes": 2617008,
-          "sha256": "40537353ece351370fdb8b3a1184c2ec033a0c5c4a8d2e147ff77c135c2399e9"
+          "bytes": 2621120,
+          "sha256": "67e83b1e7de2093008b667caffeb3310564be808be06189364a280b57bd641ce"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-SemiBold.ttf",
-          "bytes": 2616684,
-          "sha256": "8c04c05b2977f316b7f585cf7473c694f4a3176341cbf30913e2a58416f540e1"
+          "bytes": 2620796,
+          "sha256": "6419a1667ca2300a16a5a01ed3cfd9a01d21b0be90480e35ec3b4d5643be4020"
         },
         {
           "path": "fonts/nerd/StrataMonoNerdFontMono-Bold.ttf",
-          "bytes": 2617540,
-          "sha256": "f848ae89d22d2d00f63b3f097357190a943d10345b80f5b9034f553543deb764"
+          "bytes": 2621652,
+          "sha256": "b74f8da634a7e46808bcd8e584d827f042ac7bef03d0326856919f3d3b70bef0"
         }
       ],
       "nerdLicenses": [
@@ -112,14 +112,49 @@
           "sha256": "d6239afa918961b465b07bf7411cbe34ff6685854f58553db7966f4881a0211f"
         },
         {
+          "path": "licenses/nerd-fonts/devicons-LICENSE",
+          "bytes": 1072,
+          "sha256": "121194741d4a915b9f5890fdd6dd95121f9b1f816517c792358d72d7c838d664"
+        },
+        {
           "path": "licenses/nerd-fonts/font-awesome-LICENSE.txt",
           "bytes": 7427,
           "sha256": "de784a808496d49f5f80dd9d1d6e9a51cff712cfbc339e7c25155631ae3cdb5d"
         },
         {
+          "path": "licenses/nerd-fonts/font-awesome-extension-LICENSE",
+          "bytes": 1073,
+          "sha256": "b47b15d771c4507a75ff65beca3a78168d6af4cca9b45177a1aa817139c64ba5"
+        },
+        {
+          "path": "licenses/nerd-fonts/font-logos-UNLICENSE",
+          "bytes": 1210,
+          "sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+        },
+        {
+          "path": "licenses/nerd-fonts/hack-extraglyphs-LICENSE.md",
+          "bytes": 3744,
+          "sha256": "1f61bb7c790c59b4b0ecdf304628b94e42ae4c8020094a8c3da73381ab212623"
+        },
+        {
+          "path": "licenses/nerd-fonts/iec-power-symbols-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "11aef1cdf2d58d822e6857e2574870ccc59d4900052bf5c098e319d750e7ac3d"
+        },
+        {
+          "path": "licenses/nerd-fonts/materialdesign-APACHE-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
           "path": "licenses/nerd-fonts/materialdesign-LICENSE",
           "bytes": 992,
           "sha256": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829"
+        },
+        {
+          "path": "licenses/nerd-fonts/nerd-fonts-LICENSE",
+          "bytes": 6200,
+          "sha256": "1f6ad4edae6479aaace3112ede5279a23284ae54b2a34db66357aef5f64df160"
         },
         {
           "path": "licenses/nerd-fonts/octicons-LICENSE",
@@ -140,6 +175,11 @@
           "path": "licenses/nerd-fonts/powerline-symbols-LICENSE.txt",
           "bytes": 1132,
           "sha256": "46d5355e4734468135d8e4a30d0916292cc4df2b3ec30aa68c866f82497933be"
+        },
+        {
+          "path": "licenses/nerd-fonts/seti-ui-LICENSE.md",
+          "bytes": 1054,
+          "sha256": "d4d2d888c6a0a220a7b0e2d6013cf37539b0e05ef937002b3b33bdb364575b88"
         },
         {
           "path": "licenses/nerd-fonts/weather-icons-OFL.txt",
