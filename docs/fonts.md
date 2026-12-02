@@ -3,7 +3,7 @@
 Technical and usage reference for the finalized **Strata** variable font family (`candidates/r13-type`, packaged in [`dist/fonts/`](../dist/fonts/) at annual version **`27.1.0.0`**).
 
 > [!NOTE]
-> **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding a native `Regular (400)` default, default-on coding ligatures, raised superscripts, cell-fitted fractions, and desktop and Nerd Font Mono TTFs on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Locally built, **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, and check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`). **Not yet wired into `strata-weather`** (requires a `DESIGN.md` update).
+> **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding a native `Regular (400)` default, default-on coding ligatures, raised superscripts, cell-fitted fractions, and desktop and Nerd Font Mono TTFs on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Released at [`v27.1.0.0`](https://github.com/Cazco-Industries/strata-type/releases/tag/v27.1.0.0), **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`), and **wired into `strata-weather`** (`PR #344`, merged 2026-12-02, with `DESIGN.md` updated to lock the four Strata faces).
 
 ---
 
@@ -229,8 +229,8 @@ code.text-ligatures {
 }
 ```
 
-> [!IMPORTANT]
-> **Strata-Weather adoption gate:** `strata-weather/DESIGN.md` currently mandates SF Pro, SF Rounded, and New York with no monospace face. Do not wire these fonts into `strata-weather` until the owner approves the `DESIGN.md` revision.
+> [!NOTE]
+> **Strata-Weather adoption:** Wired into `strata-weather` via `PR #344` (merged 2026-12-02; `apps/web/app/fonts.ts`, `packages/tailwind-config/family.css`, and `DESIGN.md` updated to lock the four Strata faces). Note that `strata-weather` web builds must use Turbopack (`next build`, the default in `package.json`), not `--webpack`.
 
 ---
 

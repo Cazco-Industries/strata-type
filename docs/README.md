@@ -8,7 +8,7 @@ The blind council hill-climb concluded on **2026-11-22** (`v27.0.0.0`). Release 
 
 | Deliverable | Source Set | Canonical Source in Repo | Release Output (`dist/`) | Status |
 | --- | --- | --- | --- | --- |
-| **Typefaces** (4 variable faces) | `r13-type` | `candidates/r13-type/transforms/` | `dist/fonts/{core,full}/` | Packaged (`27.1.0.0`), core `--strict` gate `PASS` (`0` FAILs / `0` kinks), not yet wired into Strata-Weather |
+| **Typefaces** (4 variable faces + Mono desktop/Nerd) | `r13-type` | `candidates/r13-type/transforms/` | `dist/fonts/{core,full,desktop,nerd}/` | Released (`v27.1.0.0`), core `--strict` gate `PASS` (`0` FAILs / `0` kinks), wired into Strata-Weather (`PR #344`, 2026-12-02) |
 | **Mono desktop** (variable and 5 static TTFs) | `r13-type` full coverage | `candidates/r13-type/transforms/mono.py` | `dist/fonts/desktop/` | Packaged |
 | **Mono Nerd Font Mono** (5 static TTFs) | Strata Mono and Nerd Fonts 3.5.1 | `upstream.lock.json` | `dist/fonts/nerd/` | Packaged |
 | **Icons — Outline** (90 SVGs + React + WOFF2) | `r15-refined` | `icons/source/` + `icons/layers.json` → `candidates/r13-type/icons/` | `dist/icons/{svg,react,StrataIcons.woff2}` | Packaged (`27.1.0.0`), `draw-icons` lint `0/0` & TSX-typechecked, not yet wired into Strata-Weather |
