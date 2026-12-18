@@ -1,6 +1,19 @@
 # Strata Type & Icon System Documentation
 
-Reference documentation, versioning specification, and naming review for the **Strata** typeface family and icon library (**Release `27.1.0.0`**).
+Reference documentation, versioning specification, and naming review for the **Strata** typeface family and icon library (**Release `27.1.1.0`**).
+
+## Release `27.1.1.0` (Strata Sans Rounded figures)
+
+Release `27.1.1.0` is a patch that redraws the derived 2, 3 and 5 in **Strata Sans Rounded** (`two`, `three`, `five` and their `.pnum` forms; both widths):
+
+- The bowls have one tension up to their terminals.
+- The 5's flag keeps its corner.
+- The 3's notch under its flat top stays a V.
+- Text-size terminals are cut square to the stroke before they are rounded.
+
+Every advance width and all kerning are unchanged. In `dist/`, only `fonts/{core,full}/StrataSansRounded.*` and `release.json` changed. The Sans, Serif and Mono binaries and the icons are byte-identical to `27.1.0.0`, so they keep that release's `27.010` revision.
+
+Cause and measurements: [`candidates/r13-type/DESIGN-NOTES.md`](../candidates/r13-type/DESIGN-NOTES.md). Before/after sheets: [`rounded-digits-35/`](rounded-digits-35/). The versioning table below shows the `27.1.0.0` values. For `27.1.1.0`, Rounded's `head.fontRevision` is `27.011` and name ID 5 is `Version 27.011;27.1.1.0`.
 
 ## Release `27.1.0.0` Summary
 

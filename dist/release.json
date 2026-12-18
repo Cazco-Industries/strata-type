@@ -1,6 +1,6 @@
 {
-  "version": "27.1.0.0",
-  "opentypeRevision": "27.010",
+  "version": "27.1.1.0",
+  "opentypeRevision": "27.011",
   "typeCandidate": "r13-type",
   "iconSet": "r15-refined",
   "fonts": {
@@ -190,14 +190,14 @@
     },
     "sans-rounded": {
       "coreWoff2": "fonts/core/StrataSansRounded.woff2",
-      "coreWoff2Bytes": 101452,
-      "coreWoff2Sha256": "e489ac23882ad201a18dd0a52b1f86670a1d968d19483cb05651d58a1912e19f",
+      "coreWoff2Bytes": 101436,
+      "coreWoff2Sha256": "3bc29bf51dbbd290177be61f9a933bbe4ba069fe15c66f6caf96faef0d4fc1b9",
       "coreTtf": "fonts/core/StrataSansRounded.ttf",
-      "coreTtfBytes": 223704,
-      "coreTtfSha256": "cd52e02fa401a1776f8e8cfdff2ddbeeaf6399c877294dced29d50034c80f7eb",
+      "coreTtfBytes": 223780,
+      "coreTtfSha256": "c5d193a9772cbe6acbb08567730707340399146dd26370cc346a660cd25bb1ee",
       "fullWoff2": "fonts/full/StrataSansRounded.woff2",
-      "fullWoff2Bytes": 101372,
-      "fullWoff2Sha256": "22671fb40d55b843b911bdee5385b712ac13a187f4ae9665e7ee168b0cbf735d"
+      "fullWoff2Bytes": 101728,
+      "fullWoff2Sha256": "822003741699488001353b2a596e105e73af9496c8fafaef8f1e5430dbc82f51"
     }
   },
   "icons": {
