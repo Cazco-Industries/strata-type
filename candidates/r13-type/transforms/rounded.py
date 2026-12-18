@@ -142,8 +142,11 @@ SOFT_NOTCH = {'three', 'three.pnum'}
 # how far it may reach along the underside and the diagonal: NOTCH_CUT
 # stems (every other corner of these glyphs is a stroke end, which reaches
 # less). At the full MAX_CUT the filled notch read as a dark spot under the
-# bar at 96 px.
-NOTCH_CUT = 1.0
+# bar at 96 px. 27.1.1: at 1.0 stems the fillet still rounded the notch into
+# a small round counter under the bar, so at 60 px the flat top read as a
+# tight upper bowl over the wide lower one; at 0.5 the notch stays a softened
+# V, like the sans's and like the 7's elbow.
+NOTCH_CUT = 0.5
 
 # Hero figures. The sans draws its bowls as squarish curves (handle
 # tension 0.70-0.80 of the way to the corner of the tangents; a circle is
@@ -172,6 +175,39 @@ BOWL_TURN = (80.0, 100.0)
 TEXT_BOWL_SHARE = 0.4
 TEXT_BOWL_SHARES = (0.4, 0.3, 0.2, 0.1)
 BOWL_LEG = 0.5
+# 27.1.1 (open bowls): the 2's, 3's and 5's bowls end in a terminal, and the
+# quarter that runs into it turns less than BOWL_TURN's 80 degrees (the 2's
+# and 3's inner curve 75 and 63, the 5's outer and inner 77 and 61). Those
+# quarters kept the sans's squarish tension while the rest of the bowl went
+# circular, so the bowl was lopsided: at 60 px, weight 380 the 3's stroke
+# thinned to 0.84 of a stem beside its terminal and the 2's to 0.78, the 5's
+# swelled to 1.07 (0, 6, 8 and 9: 0.96 to 1.02), and the 5's terminal side
+# stayed square (0.27, 0 a circle, 1 a box) beside a circular closed side.
+# In OPEN_BOWLS every curve that turns OPEN_TURN degrees takes the same share
+# of the way to the circular tension of its own turn (`circle_k`, 0.5523 at
+# 90 degrees), so the whole bowl, terminal quarter included, has one
+# tension. A curve already at or under circular tension does not move.
+# After: 0.97 (2), 0.97 (3) and 1.03 (5) beside the terminal at 60 px, 380.
+OPEN_BOWLS = {'two', 'three', 'five'} | {sans.pnum_name(f) for f in ('two', 'three', 'five')}
+OPEN_TURN = (55.0, 100.0)
+
+
+def circle_k(turn):
+    """Handle length over tangent-leg length of a circular arc turning `turn` degrees."""
+    q = math.radians(turn)
+    return 4.0 / 3.0 * math.tan(q / 4) / math.tan(q / 2)
+
+
+# 27.1.1 (the 5's flag): the 5's bar meets its upright in a turn, so its outer
+# corner took R_OUTER (display 2.20 stems, text 1.73). That cut away half of
+# the corner (ink in a one-stem box at the corner: 0.49 at 60 px, weight 380,
+# against 0.97 in the sans and 0.78 at the 7's elbow), so the bar read short
+# beside a round bowl. In FLAG glyphs the outer corner is at most FLAG_OUTER
+# stems (with the 0.85-stem inner turn the stroke is 1.35 stems across the
+# corner's diagonal, against 1.41 for the sans's square corner). After: 0.77
+# at 60 px, 380, and 0.78 at 14 px, 400 (was 0.57).
+FLAG = {'five', sans.pnum_name('five')}
+FLAG_OUTER = 1.0
 
 
 # A glyph whose fillets kink at every share with the full pen takes the
@@ -180,9 +216,12 @@ PEN_STEPS = (1.0, 0.85, 0.7, 0.55)
 _pen = [1.0]
 
 
-def outer_radius(m, sm):
+def outer_radius(m, sm, name=None):
     w, z = WEIGHT[m], SIZE[m]
-    return R_OUTER[z][w] * sm * _pen[0]
+    r = R_OUTER[z][w]
+    if name in FLAG:
+        r = min(r, FLAG_OUTER)
+    return r * sm * _pen[0]
 
 
 def radii(m, sm, name=None):
@@ -302,13 +341,16 @@ def round_masters(src, glyphs):
     ref = src[REF]
     out = {m: {} for m in src}
     st = stem(ref)
-    report, bowls, notches, text_bowls = [], [], [], []
+    report, bowls, notches, text_bowls, squared = [], [], [], [], []
     for name, unis in glyphs.items():
         gs = {m: flat(f, name) for m, f in src.items()}
         if name in SOFT_NOTCH:
             merged = merge_notch(src, gs)
             notches.append(f'{name} {merged}')
         base = {m: rough(g) for m, g in gs.items()}
+        if name in OPEN_BOWLS:
+            trim = square_ends(src, gs)
+            squared.append(f'{name} {trim:.0f}')
         first = None
         for pen in PEN_STEPS:
             _pen[0] = pen
@@ -359,6 +401,7 @@ def round_masters(src, glyphs):
         print('  rounded fillet joins moved toward the Regular\'s curve points:', ', '.join(report))
     print('  rounded hero bowls (display masters, share of the way to circular):', ', '.join(bowls) or 'none')
     print('  rounded notch steps closed to one join (glyph, steps):', ', '.join(notches) or 'none')
+    print('  rounded open-bowl ends squared to the stroke (glyph, longest trim in units):', ', '.join(squared) or 'none')
     print('  rounded hero bowls (text and caption masters, share of the way to circular):', ', '.join(text_bowls) or 'none')
     return out
 
@@ -399,10 +442,123 @@ def merge_notch(src, gs):
     return len(found)
 
 
-def round_bowls(g, share, min_leg):
+# 27.1.1 (open-bowl ends): the sans cuts the 2's, 3's and 5's bowl terminals
+# level (axis-cut). In the display masters the stroke arrives upright, so the
+# level cut is square to it; in the text and caption masters the aperture is
+# opened and the stroke arrives 17 to 28 degrees off upright, while the cut
+# stays level. A round cap set on that cut was wider than the stroke and
+# pointed off its axis: a bulb that turned back up at 15 to 20 px. In
+# OPEN_BOWLS each terminal whose two sides are curves is first cut square to
+# the stroke: the side that runs further along the stroke is cut back along
+# its own curve (a de Casteljau split, so no point is added and the handle at
+# the bowl end keeps its direction) until the end line is square to the mean
+# of the two sides' directions. Like every other edit here the cut is planned
+# once and carried: on the Regular of each optical size (SQUARE_PLAN), as a
+# curve parameter that every master of that size takes, so the Thin and
+# Black ends move by the same share of their curve as the Regular's. Only
+# ink is removed; the cap is then the usual semicircle on the new end line.
+# The cut removes a triangle about half a stem squared times the tangent of
+# the skew, so a Black master takes SQUARE_SHARE of the Regular's cut (its
+# end stays a little skewed): at the full cut the 3's and 5's Black text ends
+# left 6.2 and 5.3 thousandths of an em of displaced ink in the skeleton
+# check (checks/skeleton.py, limit 4.0; 0.8 and 2.7 before).
+SQUARE_PLAN = ((REF, TEXT + CAPTION), ('m03', tuple(DISPLAY)))
+SQUARE_SHARE = {'thin': 1.0, 'regular': 1.0, 'black': 0.5}
+SQUARE_ITER = 6
+
+
+def _square_param(S, j, n):
+    """On one master's segments: which side of terminal j to cut back ('a',
+    the curve ending at the cut, or 'b', the curve leaving it) and the
+    parameter of that curve to keep up to (side a) or from (side b), so the
+    end line is square to the stroke. None when it is square already."""
+    a, b = (j - 1) % n, (j + 1) % n
+    A = lib.seg_points(S[a - 1]['end'], S[a])
+    B = lib.seg_points(S[j]['end'], S[b])
+    side, total = None, None
+    for _ in range(SQUARE_ITER):
+        p, q = A[3], B[0]
+        d = lib.unit(lib.sub(lib.bez_tangent(*A, 1.0), lib.bez_tangent(*B, 0.0)))  # toward the tip
+        gap = lib.dot(lib.sub(p, q), d)
+        if abs(gap) < 0.5:
+            break
+        cut_a = gap > 0
+        if side is not None and cut_a != (side == 'a'):
+            break
+        curve, anchor = (A, q) if cut_a else (B, p)
+        # f > 0 at the end being cut back, 0 where the end line is square to d
+        f = lambda t: lib.dot(lib.sub(lib.bez(*curve, t), anchor), d)
+        lo, step = (1.0, -0.05) if cut_a else (0.0, 0.05)
+        while 0.0 <= lo + step <= 1.0 and f(lo) > 0:
+            lo += step
+        if f(lo) > 0:
+            break
+        hi = lo - step
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if f(mid) > 0:
+                hi = mid
+            else:
+                lo = mid
+        t = (lo + hi) / 2
+        left, right = lib.split(*curve, t)
+        if cut_a:
+            A = left
+            total = t if total is None else total * t
+            side = 'a'
+        else:
+            B = right
+            total = t if total is None else total + (1 - total) * t
+            side = 'b'
+    return None if side is None else (side, total)
+
+
+def square_ends(src, gs):
+    """Cut each curve-sided terminal of the glyph square to its stroke, in
+    every master, by the curve parameter planned on its size's Regular.
+    Terminals are found on the Regular. Returns the longest trim (units,
+    chord) over all masters."""
+    longest = 0.0
+    st = stem(src[REF])
+    for ci, c in enumerate(gs[REF].contours):
+        _, terms = lib.classify_corners(c, st, terminal_ratio=TERMINAL)
+        segs = lib.to_segments(c)
+        n = len(segs)
+        ends = [j for j in terms if segs[j - 1]['type'] == 'curve' and segs[(j + 1) % n]['type'] == 'curve']
+        for j in ends:
+            a, b = (j - 1) % n, (j + 1) % n
+            for ref, group in SQUARE_PLAN:
+                cut = _square_param(lib.to_segments(gs[ref].contours[ci]), j, n)
+                if cut is None:
+                    continue
+                side, t_ref = cut
+                for m in group:
+                    k = SQUARE_SHARE[WEIGHT[m]]
+                    t = 1.0 - k * (1.0 - t_ref) if side == 'a' else k * t_ref
+                    contour = gs[m].contours[ci]
+                    S = lib.to_segments(contour)
+                    if side == 'a':
+                        A = lib.seg_points(S[a - 1]['end'], S[a])
+                        left, _ = lib.split(*A, t)
+                        longest = max(longest, lib.norm(lib.sub(A[3], left[3])))
+                        S[a] = dict(S[a], ctrl=[left[1], left[2]], end=left[3])
+                    else:
+                        B = lib.seg_points(S[j]['end'], S[b])
+                        _, right = lib.split(*B, t)
+                        longest = max(longest, lib.norm(lib.sub(B[0], right[0])))
+                        S[j] = dict(S[j], end=right[0])
+                        S[b] = dict(S[b], ctrl=[right[1], right[2]])
+                    lib.from_segments(contour, S)
+    return longest
+
+
+def round_bowls(g, share, min_leg, open_bowl=False):
     """Quarter-turn curves of one outline move `share` of the way from their
     handle tension to circular tension (BOWL_K); points and handle
-    directions stay. Returns the number of curves changed."""
+    directions stay. With open_bowl, every curve turning OPEN_TURN degrees
+    moves toward the circular tension of its own turn (`circle_k`).
+    Returns the number of curves changed."""
+    span = OPEN_TURN if open_bowl else BOWL_TURN
     k = 0
     for c in g.contours:
         P = c.points
@@ -418,7 +574,7 @@ def round_bowls(g, share, min_leg):
                 continue
             u1, u2 = (d1[0] / n1, d1[1] / n1), (d2[0] / n2, d2[1] / n2)
             turn = math.degrees(math.acos(max(-1.0, min(1.0, lib.dot(u1, u2)))))
-            if not BOWL_TURN[0] <= turn <= BOWL_TURN[1]:
+            if not span[0] <= turn <= span[1]:
                 continue
             den = lib.cross(u1, u2)
             chord = (p.x - p0.x, p.y - p0.y)
@@ -426,10 +582,11 @@ def round_bowls(g, share, min_leg):
             if s1 < min_leg or s2 < min_leg:
                 continue
             t1, t2 = n1 / s1, n2 / s2
-            if max(t1, t2) < BOWL_K + 0.01:
+            target = circle_k(turn) if open_bowl else BOWL_K
+            if max(t1, t2) < target + 0.01:
                 continue
-            t1 -= share * max(0.0, t1 - BOWL_K)
-            t2 -= share * max(0.0, t2 - BOWL_K)
+            t1 -= share * max(0.0, t1 - target)
+            t2 -= share * max(0.0, t2 - target)
             h1.x, h1.y = p0.x + u1[0] * t1 * s1, p0.y + u1[1] * t1 * s1
             h2.x, h2.y = p.x - u2[0] * t2 * s2, p.y - u2[1] * t2 * s2
             k += 1
@@ -452,7 +609,7 @@ def hero_bowls(src, done, name, masters=None, top=None):
             if m not in done:
                 continue
             g = done[m].copy()
-            changed += round_bowls(g, share, BOWL_LEG * stem(src[m]))
+            changed += round_bowls(g, share, BOWL_LEG * stem(src[m]), open_bowl=name in OPEN_BOWLS)
             lib.round2(g)
             trial[m] = g
         if not changed:
@@ -672,7 +829,7 @@ def plan(src, gs, name=None):
             for m, g in gs.items():
                 rv, rc, mc, rt = radii(m, stem(src[m]), name)
                 _, _, cs, ce, L = lib.corner_cuts(g.contours[ci], corners, terms, rv, rc, mc, min_chord=MIN_CHORD,
-                                                  r_turn=rt, min_line=MIN_LINE, r_outer=outer_radius(m, stem(src[m])))
+                                                  r_turn=rt, min_line=MIN_LINE, r_outer=outer_radius(m, stem(src[m]), name))
                 if L[j] - cs[j] - ce[j] < MIN_LINE:
                     if at_start and at_end:
                         meets.add(j)
@@ -735,7 +892,7 @@ def fillet(src, gs, plans, alpha, alpha_cap=None, name=None):
     the Regular's (by alpha_cap in the caption masters, alpha elsewhere)."""
     done = {REF: gs[REF].copy()}
     rv, rc, mc, rt = radii(REF, stem(src[REF]), name)
-    ro = outer_radius(REF, stem(src[REF]))
+    ro = outer_radius(REF, stem(src[REF]), name)
     t_ref = [lib.fillet_contour(c, cs, ts, r_convex=rv, r_concave=rc, max_cut=mc,
                                 meets=ms, swallow=sw, min_chord=MIN_CHORD, r_turn=rt, min_line=MIN_LINE, r_outer=ro)
              for c, (cs, ts, ms, sw) in zip(done[REF].contours, plans)]
@@ -744,7 +901,7 @@ def fillet(src, gs, plans, alpha, alpha_cap=None, name=None):
             continue
         g = done[m] = g.copy()
         rv, rc, mc, rt = radii(m, stem(src[m]), name)
-        ro = outer_radius(m, stem(src[m]))
+        ro = outer_radius(m, stem(src[m]), name)
         for c, (cs, ts, ms, sw), tr in zip(g.contours, plans, t_ref):
             lib.fillet_contour(c, cs, ts, r_convex=rv, r_concave=rc, t_ref=tr,
                                alpha=alpha if m not in CAPTION or alpha_cap is None else alpha_cap,

@@ -4,6 +4,8 @@ Technical and usage reference for the finalized **Strata** variable font family 
 
 > [!NOTE]
 > **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding a native `Regular (400)` default, default-on coding ligatures, raised superscripts, cell-fitted fractions, and desktop and Nerd Font Mono TTFs on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Released at [`v27.1.0.0`](https://github.com/Cazco-Industries/strata-type/releases/tag/v27.1.0.0), **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`), and **wired into `strata-weather`** (`PR #344`, merged 2026-12-02, with `DESIGN.md` updated to lock the four Strata faces).
+>
+> **`27.1.1.0`:** Strata Sans Rounded's 2, 3 and 5 (`two`, `three`, `five` and their `.pnum` forms) were re-derived in `transforms/rounded.py`: one bowl tension up to the terminal, the 5's flag corner kept, the 3's notch kept a V, and text-size terminals cut square to the stroke. Advance widths and kerning are unchanged, and the other three faces are byte-identical to `27.1.0.0`. See [DESIGN-NOTES](../candidates/r13-type/DESIGN-NOTES.md) and the [before/after sheets](rounded-digits-35/).
 
 ---
 
