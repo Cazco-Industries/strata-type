@@ -6,12 +6,15 @@ rounds, through the sans (and so into Rounded) and the mono:
 
 - `&` (sans, mono): the arm rises toward the x-height and ends under a
   level bar that overhangs both sides of it (`amp_bar`).
-- Figures (sans): the flat-top 3 and the straight-stem 6 and 9 become the
-  defaults beside the open 4; the round forms move to the alternates
-  (`swap_figures`), and the feature labels follow the drawings
-  (`FEATURE_NAMES`). The 7's stem stands steeper (`seven_stem`). The round
-  figures and g take an extra squaring pass (`FIG_TAUT`); the a does not
-  (on the a it bent the bowl's top).
+- Figures (sans): the straight-stem 6 and 9 become the defaults beside the
+  open 4; the round forms move to the alternates (`swap_figures`), and the
+  feature labels follow the drawings (`FEATURE_NAMES`). The 3 keeps the
+  upstream round top (27.2; through 27.1 the flat-top 3 was swapped in as
+  the default): the flat-top 3 stays the `cv09` and `salt` alternate, and
+  `ss01` ("Classic digits") no longer swaps the 3 (`classic_keeps_three`).
+  The 5's upright stands vertical (`five_upright`). The 7's stem stands
+  steeper (`seven_stem`). The round figures and g take an extra squaring
+  pass (`FIG_TAUT`); the a does not (on the a it bent the bowl's top).
 - t and f (sans): the crossbar leads to the right. Its left side keeps
   `BAR_LEFT` of its length past the stem; the t's right side grows by
   `T_RIGHT` (`crossbars`).
@@ -37,6 +40,7 @@ that could add an interpolation kink are checked with `identity.kinks` and
 undone for that glyph if they would.
 """
 import math
+import re
 from ufoLib2.objects import Contour, Point
 import lib
 import identity
@@ -55,13 +59,12 @@ G_BAR = 0.60          # G bar grows left by this many stems
 K_INTO = 0.10         # k leg top-left point sits this many stems into the stem
 R_ANGLE = 0.43        # r cut: horizontal run per unit of cut height (t's angle)
 
-SWAP = (('three', '.1'), ('six', '.ss01'), ('nine', '.ss01'))
+SWAP = (('six', '.ss01'), ('nine', '.ss01'))
 FEATURE_NAMES = {
     'name "Open digits";': 'name "Classic digits";',
     'name "Open four";': 'name "Closed four";',
     'name "Open six";': 'name "Curved six";',
     'name "Open nine";': 'name "Curved nine";',
-    'name "Flat-top three";': 'name "Round-top three";',
 }
 
 
@@ -204,10 +207,94 @@ def figure_pairs(font):
 
 def swap_figures(masters, swap_alternates):
     pairs = figure_pairs(masters['m02'])
-    assert ('three', 'three.1') in pairs and ('six', 'six.ss01') in pairs and ('nine', 'nine.ss01') in pairs
+    assert ('six', 'six.ss01') in pairs and ('nine', 'nine.ss01') in pairs
+    assert not any(a.startswith('three') for a, _ in pairs)
     swap_alternates(masters, pairs)
     rename_features(masters, FEATURE_NAMES)
     return [a for a, _ in pairs]
+
+
+# ss01 rules that swap a 3 for the flat-top 3 (default, tabular, circled,
+# squared, numerator, denominator, superior and inferior forms).
+SS01_THREE = re.compile(r'^\s*sub three(\.\S+)? by three\S*;\s*$')
+
+
+def classic_keeps_three(masters):
+    """`ss01` ("Classic digits") gives the upstream forms of the figures the
+    sans changes: the closed 4 and the curved 6 and 9. The 3 is already the
+    upstream round-top 3, so the ss01 rules that would swap it for the
+    flat-top 3 are dropped; `cv09` ("Flat-top three") and `salt` keep them.
+    Returns the number of rules dropped from each master's features."""
+    dropped = set()
+    for f in masters.values():
+        t = f.features.text
+        m = re.search(r'\nfeature ss01 \{.*?\n\} ss01;', t, re.S)
+        assert m, 'ss01 changed'
+        lines = m.group(0).split('\n')
+        keep = [line for line in lines if not SS01_THREE.match(line)]
+        assert 'sub four by four.ss01;' in m.group(0) and 'sub six by six.ss01;' in m.group(0), 'ss01 changed'
+        dropped.add(len(lines) - len(keep))
+        f.features.text = t[:m.start()] + '\n'.join(keep) + t[m.end():]
+    assert len(dropped) == 1, 'ss01 differs between masters'
+    return dropped.pop()
+
+
+# The 5's upright. Upstream it leans: the bar's left end sits right of the
+# stroke's foot (by 0.12 of the upright's height in the Regular). The two
+# lines that bound the upright stand vertical, each at the x it has at the
+# height where the bowl's top meets the upright (the lower end of the inner
+# line). So the upright keeps its width there, the bowl, its join to the
+# upright and the foot's inner corner keep their points, and the bar keeps
+# its height and its right end and reaches further left over the foot.
+FIVES = ('five', 'five.dnom', 'five.sups')
+UPRIGHT_SLOPE = 0.25  # the upright's lines: at most this run per unit of rise
+
+
+def five_lines(glyph):
+    """Point indices (contour, top, foot) of the outer and the inner line
+    of a 5's upright: the only two lines left of the glyph's middle that
+    run within UPRIGHT_SLOPE of vertical."""
+    b = lib.bounds(glyph)
+    mid = (b[0] + b[2]) / 2
+    found = []
+    for ci, c in enumerate(glyph.contours):
+        P = c.points
+        n = len(P)
+        for j, q in enumerate(P):
+            p = P[j - 1]
+            if q.type != 'line' or p.type is None:
+                continue
+            dx, dy = q.x - p.x, q.y - p.y
+            if abs(dy) < 1 or abs(dx) > UPRIGHT_SLOPE * abs(dy) or max(p.x, q.x) > mid:
+                continue
+            top, foot = ((j - 1) % n, j) if p.y > q.y else (j, (j - 1) % n)
+            found.append((ci, top, foot))
+    assert len(found) == 2 and found[0][0] == found[1][0], '5 outline changed'
+    P = glyph.contours[found[0][0]].points
+    outer, inner = sorted(found, key=lambda t: P[t[1]].x + P[t[2]].x)
+    return outer, inner
+
+
+def five_upright(masters):
+    """Stand the 5's upright vertical in every master (see FIVES); each
+    5 drawing is planned on its own Regular. Returns the glyphs moved."""
+    ref = masters['m02']
+    done = []
+    for name in FIVES:
+        if name not in ref or not ref[name].contours:
+            continue
+        (ci, ot, of), (_, it, jf) = five_lines(ref[name])
+
+        def move(name=name, ci=ci, ot=ot, of=of, it=it, jf=jf):
+            for f in masters.values():
+                P = f[name].contours[ci].points
+                y = P[jf].y
+                x = x_at((P[ot].x, P[ot].y), (P[of].x, P[of].y), y)
+                P[ot].x = P[of].x = x
+                P[it].x = P[jf].x
+        if guarded(masters, name, move):
+            done.append(name)
+    return done
 
 
 def seven_stem(masters):
@@ -719,6 +806,8 @@ def mono(masters):
 def sans(masters, swap_alternates):
     swapped = swap_figures(masters, swap_alternates)
     print('keys: figure defaults swapped:', len(swapped), flush=True)
+    print('keys: ss01 rules for the 3 dropped:', classic_keeps_three(masters), flush=True)
+    print('keys: 5 upright:', five_upright(masters), flush=True)
 
 
 def sans_shapes(masters):

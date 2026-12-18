@@ -1,19 +1,19 @@
 {
-  "version": "27.1.1.0",
-  "opentypeRevision": "27.011",
+  "version": "27.2.0.0",
+  "opentypeRevision": "27.020",
   "typeCandidate": "r13-type",
   "iconSet": "r15-refined",
   "fonts": {
     "sans": {
       "coreWoff2": "fonts/core/StrataSans.woff2",
-      "coreWoff2Bytes": 114244,
-      "coreWoff2Sha256": "2119cd9d2be6b9e6b30b1e735210648f31cfc114cb736574625518321e22bbab",
+      "coreWoff2Bytes": 113900,
+      "coreWoff2Sha256": "e4d39267834aacac4cdd8e474a338b1ef2a8d24463b302c49a173ccd82a398f3",
       "coreTtf": "fonts/core/StrataSans.ttf",
-      "coreTtfBytes": 290324,
-      "coreTtfSha256": "3bbf5943b5d9ad943a55fccaf5fd7adefa07c328587deb8ed5e9396f4a0030ff",
+      "coreTtfBytes": 290344,
+      "coreTtfSha256": "fe754cd3e5772669563df229d1ddeaa9b6693f0032494a5130a208ab217802dc",
       "fullWoff2": "fonts/full/StrataSans.woff2",
-      "fullWoff2Bytes": 423444,
-      "fullWoff2Sha256": "3478259106645bc5f4f9bb37911d6b7d1aaa32d562f38150125f62475f7c9ab8"
+      "fullWoff2Bytes": 423304,
+      "fullWoff2Sha256": "840093e00983fbc3e6fca586272b960bf860414b15996ee561992d2bfbc79e1d"
     },
     "serif": {
       "coreWoff2": "fonts/core/StrataSerif.woff2",
@@ -190,14 +190,14 @@
     },
     "sans-rounded": {
       "coreWoff2": "fonts/core/StrataSansRounded.woff2",
-      "coreWoff2Bytes": 101436,
-      "coreWoff2Sha256": "3bc29bf51dbbd290177be61f9a933bbe4ba069fe15c66f6caf96faef0d4fc1b9",
+      "coreWoff2Bytes": 101792,
+      "coreWoff2Sha256": "3d423e658151ec67ac9e03939647fd6b9f0855b0e01d9565e5525bb8b26ed30b",
       "coreTtf": "fonts/core/StrataSansRounded.ttf",
-      "coreTtfBytes": 223780,
-      "coreTtfSha256": "c5d193a9772cbe6acbb08567730707340399146dd26370cc346a660cd25bb1ee",
+      "coreTtfBytes": 224320,
+      "coreTtfSha256": "6d856acf1f1933eded804e4b16a0cdb8ad122336be684f524873e55e2bfc2232",
       "fullWoff2": "fonts/full/StrataSansRounded.woff2",
-      "fullWoff2Bytes": 101728,
-      "fullWoff2Sha256": "822003741699488001353b2a596e105e73af9496c8fafaef8f1e5430dbc82f51"
+      "fullWoff2Bytes": 101336,
+      "fullWoff2Sha256": "afed065a144c077eabeeca7e6010278bcf166716343a1ae2f706e1045d2449ea"
     }
   },
   "icons": {

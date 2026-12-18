@@ -578,6 +578,56 @@ def _fill(dst, src, remap):
     dst.width = src.width
 
 
+# 27.2: the default 3 is the round-top 3 (keys.py). It keeps the advances the
+# flat-top 3 had in 27.1 in the text and display masters (the caption masters
+# add their own spacing to them), so no proportional, numerator, denominator,
+# superior or inferior setting of a 3 moves; the tabular 3 keeps the cell.
+# Each drawing is centred in its advance (the difference split between its
+# two sides, the shift a whole number of units: the outlines are rounded to
+# whole units later, and a fractional shift changes that rounding, which put
+# an interpolation kink into Rounded's thin 3); its numerator or inferior
+# twin moves with it, and every other composite of it keeps its place.
+THREE_ADVANCE = {
+    'three.pnum': {'m00': 1227, 'm01': 1103, 'm02': 1303, 'm03': 1224, 'm04': 1402, 'm05': 1298},
+    'three.dnom': {'m00': 728, 'm01': 698, 'm02': 802, 'm03': 746, 'm04': 821, 'm05': 764},
+    'three.numr': {'m00': 728, 'm01': 698, 'm02': 802, 'm03': 746, 'm04': 821, 'm05': 764},
+    'three.sups': {'m00': 848, 'm01': 748, 'm02': 929, 'm03': 810, 'm04': 1029, 'm05': 833},
+    'three.subs': {'m00': 848, 'm01': 748, 'm02': 929, 'm03': 810, 'm04': 1029, 'm05': 833},
+}
+THREE_TWIN = {'three.numr': 'three.dnom', 'three.subs': 'three.sups'}
+
+
+def keep_three_advances(masters):
+    """Set THREE_ADVANCE after tabular_default. Returns each drawing's
+    shift per master."""
+    out = {}
+    for m, f in masters.items():
+        dx = {}
+        for name, widths in THREE_ADVANCE.items():
+            g = f[name]
+            twin = THREE_TWIN.get(name)
+            if twin is None:
+                assert g.contours and not g.components, f'{name} changed'
+                d = round((widths[m] - g.width) / 2)
+                lib.shift_glyph(g, d)
+                dx[name] = d
+            else:
+                assert not g.contours and [c.baseGlyph for c in g.components] == [twin], f'{name} changed'
+                for a in g.anchors:
+                    a.x += dx[twin]
+            g.width = widths[m]
+        for g in f:
+            if g.name in THREE_ADVANCE:
+                continue
+            for c in g.components:
+                if c.baseGlyph in dx:
+                    t = c.transformation
+                    d = dx[c.baseGlyph]
+                    c.transformation = Transform(t[0], t[1], t[2], t[3], t[4] - t[0] * d, t[5] - t[1] * d)
+        out[m] = {n: round(d, 1) for n, d in dx.items()}
+    return out
+
+
 def tabular_default(masters):
     """Tabular figures become the default (cmap) figures; proportional
     figures move to new `.pnum` glyphs selected by `pnum`.
@@ -1047,6 +1097,7 @@ def run(masters):
     degree(masters)
     spacing(masters)
     tabular_default(masters)
+    print('sans 3 advances kept (drawing shift per master)', keep_three_advances(masters), flush=True)
     footed_pnum_one(masters)
     figure_kerning(masters)
     colon_fig(masters)
