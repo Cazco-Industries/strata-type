@@ -2,8 +2,8 @@
 
 Rounded is the finished sans, glyph for glyph, with round ends, corners and
 joins and nothing else changed: the same construction, figure shapes,
-key-letter transforms (tailed l, flat-top 3, open 4, straight-stem 6 and 9,
-footed 1, axis-cut terminals), advances and kerning. It covers Basic Latin
+key-letter transforms (tailed l, round-top 3, upright 5, open 4,
+straight-stem 6 and 9, footed 1, axis-cut terminals), advances and kerning. It covers Basic Latin
 (U+0020-U+007E) and the weather and air-quality telemetry set: degrees,
 degF and degC, % and per mille, minus, plus-minus, times and divide, micro
 (ug/m3), primes for coordinates, the superscripts 0-9 (for m2, m3 and
@@ -49,6 +49,7 @@ import math
 import re
 import shutil
 from pathlib import Path
+import pathops
 import ufoLib2
 from ufoLib2.objects import Font
 from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
@@ -125,10 +126,16 @@ R_OUTER = {'text': dict(_TEXT_PEN), 'caption': dict(_TEXT_PEN),
 TURN_REACH = 2.5
 TURN_ANGLE = 25.0
 TERMINAL = 1.60
-# Glyphs whose inner turns (the 7's elbow, the joins of the flat-top 3)
-# take a softer join: R_CONCAVE (and R_TURN) times this.
-SOFT_TURNS = {'seven', 'seven.pnum', 'three', 'three.pnum'}
+# Glyphs whose inner turns (the 7's elbow) take a softer join: R_CONCAVE
+# (and R_TURN) times this. Through 27.1 the flat-top 3's joins took it too;
+# since 27.2 the default 3 is the sans's round-top 3, whose only concave
+# corners are the micro-notch where its bowls meet (kept sharp).
+SOFT_TURNS = {'seven', 'seven.pnum'}
 SOFT_JOIN = 2.0
+# SOFT_NOTCH held 'three' and 'three.pnum' through 27.1, when the default 3
+# was flat-topped. Since 27.2 no Rounded glyph has this notch (Rounded does
+# not carry the sans's flat-top 3 alternate), so the set is empty and the
+# notch steps below are kept for a glyph that has one.
 # The flat-top 3's upper turn: the sans ends the bar's underside in a step
 # a few units long before the diagonal leaves it, so the notch under the
 # bar fell under the MICRO rule and kept its point (a sharp V of white under
@@ -137,7 +144,7 @@ SOFT_JOIN = 2.0
 # one corner where the underside and the diagonal meet (`merge_notch`, the
 # same point in every master), which then takes the soft join like any
 # other join.
-SOFT_NOTCH = {'three', 'three.pnum'}
+SOFT_NOTCH = set()
 # The notch is acute (about 44 degrees of white), so its fillet is set by
 # how far it may reach along the underside and the diagonal: NOTCH_CUT
 # stems (every other corner of these glyphs is a stroke end, which reaches
@@ -190,6 +197,17 @@ BOWL_LEG = 0.5
 # After: 0.97 (2), 0.97 (3) and 1.03 (5) beside the terminal at 60 px, 380.
 OPEN_BOWLS = {'two', 'three', 'five'} | {sans.pnum_name(f) for f in ('two', 'three', 'five')}
 OPEN_TURN = (55.0, 100.0)
+# 27.2 (round-top 3): a bowl's quarter turn keeps its handles inside its
+# tangent legs (tension at most 1, a square corner). A curve whose handle
+# runs past its leg is a terminal's end, not a bowl: the round-top 3's Thin
+# terminal turns 98 degrees with a handle 1.51 of its leg, and moving it to
+# circular in the display Thin alone kinked the terminal between the opsz
+# masters, so every share above 0.5 failed and the 3's bowls stayed squarer
+# (0.14, 0 a circle) than the 0, 6, 8 and 9 (0.00) at 60 px, weight 380.
+# In BOWL_ENDS_KEPT such curves keep their shape. The 2 (display share 0.75)
+# and the 5's Thin terminal would change too; they are kept as shipped.
+BOWL_MAX_K = 1.0
+BOWL_ENDS_KEPT = {'three', sans.pnum_name('three')}
 
 
 def circle_k(turn):
@@ -552,11 +570,12 @@ def square_ends(src, gs):
     return longest
 
 
-def round_bowls(g, share, min_leg, open_bowl=False):
+def round_bowls(g, share, min_leg, open_bowl=False, keep_ends=False):
     """Quarter-turn curves of one outline move `share` of the way from their
     handle tension to circular tension (BOWL_K); points and handle
     directions stay. With open_bowl, every curve turning OPEN_TURN degrees
-    moves toward the circular tension of its own turn (`circle_k`).
+    moves toward the circular tension of its own turn (`circle_k`). With
+    keep_ends, a curve with a handle past its tangent leg stays.
     Returns the number of curves changed."""
     span = OPEN_TURN if open_bowl else BOWL_TURN
     k = 0
@@ -582,6 +601,8 @@ def round_bowls(g, share, min_leg, open_bowl=False):
             if s1 < min_leg or s2 < min_leg:
                 continue
             t1, t2 = n1 / s1, n2 / s2
+            if keep_ends and max(t1, t2) > BOWL_MAX_K:
+                continue
             target = circle_k(turn) if open_bowl else BOWL_K
             if max(t1, t2) < target + 0.01:
                 continue
@@ -609,7 +630,8 @@ def hero_bowls(src, done, name, masters=None, top=None):
             if m not in done:
                 continue
             g = done[m].copy()
-            changed += round_bowls(g, share, BOWL_LEG * stem(src[m]), open_bowl=name in OPEN_BOWLS)
+            changed += round_bowls(g, share, BOWL_LEG * stem(src[m]), open_bowl=name in OPEN_BOWLS,
+                                   keep_ends=name in BOWL_ENDS_KEPT)
             lib.round2(g)
             trial[m] = g
         if not changed:
@@ -693,7 +715,25 @@ def rough(g):
                 n_k += ang > SMOOTH_TOL
             elif (P[i - 1].type is None or P[(i + 1) % n].type is None) and KINK[0] < ang < KINK[1]:
                 n_k += 1
-    return n_k
+    return n_k + loops(g)
+
+
+# 27.2 (upright 5): a fillet whose cut runs past the far side of its stroke
+# twists the outline into a loop where the stroke has no width left. The
+# superior and fraction 5s' bar is short beside radii in full-size stems, so
+# its top and the upright's outer side are each ended by two fillets that
+# meet; with the upright vertical, the corner's fillet ran along the bar's
+# underside in the display Thin and crossed it once converted to quadratic
+# curves. `rough` counts such loops with the kinks, so the fillet search
+# takes the next pen in PEN_STEPS where one appears.
+def loops(g):
+    """Contours that a nonzero union of the outline, as the TrueType font
+    holds it (`quadratic`), adds to its own count: a contour that crosses
+    itself splits into pieces."""
+    q = quadratic({'q': g})['q']
+    p = pathops.Path()
+    q.draw(p.getPen())
+    return max(0, len(list(pathops.simplify(p, fix_winding=False).contours)) - len(q.contours))
 
 
 # A line some master's fillets would use up, or leave shorter than this

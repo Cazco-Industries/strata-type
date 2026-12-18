@@ -1,6 +1,21 @@
 # Strata Type & Icon System Documentation
 
-Reference documentation, versioning specification, and naming review for the **Strata** typeface family and icon library (**Release `27.1.1.0`**).
+Reference documentation, versioning specification, and naming review for the **Strata** typeface family and icon library (**Release `27.2.0.0`**).
+
+## Release `27.2.0.0` (round-top 3 and upright 5)
+
+Release `27.2.0.0` changes two default figures in **Strata Sans** and **Strata Sans Rounded**:
+
+- **The 3 has a round top.** It is Inter's own 3, in every 3 form: default/tabular, `.pnum`, superior, inferior, numerator, denominator, circled and squared, and the fractions built from them. The flat-top 3 that was the default through `27.1.x` stays the `cv09` and `salt` alternate.
+- **The 5's upright is vertical.** Its bar and bowl keep their shape.
+
+Rounded is derived from the Sans, so the two faces still match. Every figure advance is unchanged, including default, `.pnum` and fraction forms, so no layout moves. Kerning changes only for minus–3 and 3–degree, plus 1 unit on five minus pairs in Thin.
+
+In `dist/`, only `fonts/{core,full}/StrataSans.*`, `fonts/{core,full}/StrataSansRounded.*` and `release.json` changed. The Serif and Mono binaries and the icons are byte-identical to `27.1.0.0`.
+
+A Serif regenerated from this source would differ slightly, because its weight calibration samples the Sans ink. See the notes. For `27.2.0.0`, the Sans and Rounded `head.fontRevision` is `27.020` and name ID 5 is `Version 27.020;27.2.0.0`.
+
+Cause, change and measurements: [`candidates/r13-type/DESIGN-NOTES.md`](../candidates/r13-type/DESIGN-NOTES.md). Before/after sheets: [`round-3-upright-5/`](round-3-upright-5/).
 
 ## Release `27.1.1.0` (Strata Sans Rounded figures)
 

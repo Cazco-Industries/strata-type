@@ -6,6 +6,8 @@ Technical and usage reference for the finalized **Strata** variable font family 
 > **Status:** Refined in `r13-type` for release `27.1.0.0` (preserving `r12-type` optical design while eliminating all core FontBakery `FAIL`s and interpolation kinks, expanding `Strata Sans Rounded` to `147`-codepoint weather-telemetry coverage with `frac` and sharp-crotch arrows, adding caption `f`-ligature release (`8–11.5 px`) and `GDEF` ligature carets on `Strata Serif`, adding a native `Regular (400)` default, default-on coding ligatures, raised superscripts, cell-fitted fractions, and desktop and Nerd Font Mono TTFs on `Strata Mono`, enabling lossless WOFF2 `hmtx` compression, and unifying `Optical Size` / `SemiBold` / `cv*` metadata). Released at [`v27.1.0.0`](https://github.com/Cazco-Industries/strata-type/releases/tag/v27.1.0.0), **`.venv/bin/python -I scripts/run.py gate --cand r13-type --strict` PASS (`quality_status: PASS`, `0` FAILs, `0` ERRORs, `0` interpolation findings)**, check-verified (`make checks` PASS across 10 telemetry strings, `vfkinks` `0`, `widths` `0.00%`), and **wired into `strata-weather`** (`PR #344`, merged 2026-12-02, with `DESIGN.md` updated to lock the four Strata faces).
 >
 > **`27.1.1.0`:** Strata Sans Rounded's 2, 3 and 5 (`two`, `three`, `five` and their `.pnum` forms) were re-derived in `transforms/rounded.py`: one bowl tension up to the terminal, the 5's flag corner kept, the 3's notch kept a V, and text-size terminals cut square to the stroke. Advance widths and kerning are unchanged, and the other three faces are byte-identical to `27.1.0.0`. See [DESIGN-NOTES](../candidates/r13-type/DESIGN-NOTES.md) and the [before/after sheets](rounded-digits-35/).
+>
+> **`27.2.0.0`:** In Strata Sans and Strata Sans Rounded the default 3 is Inter's round-top 3 in every 3 form, and the 5's upright is vertical (`transforms/keys.py`). The flat-top 3 stays the `cv09`/`salt` alternate. Every figure advance is unchanged. Kerning changes only for minus–3 and 3–degree, plus 1 unit on five minus pairs in Thin. Serif and Mono are byte-identical to `27.1.0.0`. See [DESIGN-NOTES](../candidates/r13-type/DESIGN-NOTES.md) and the [before/after sheets](round-3-upright-5/).
 
 ---
 
@@ -50,7 +52,7 @@ Primary interface, label, body, and UI display typeface.
 - **Default disambiguation & weather forms:**
   - **Tabular figures** are the default (`0.6543 em` advance at default Regular); enable `pnum` (`font-variant-numeric: proportional-nums`) for hero temperatures or running prose.
   - **Barred uppercase `I`** and **tailed lowercase `l`** are the defaults (prevents `I`/`l`/`1` confusion in station codes, METARs, and units).
-  - **Flat-top `3`**, **open `4`**, **straight-stem `6` and `9`**, **spurred `G`**, and **footed `1`** are the defaults.
+  - **Round-top `3`** (since `27.2.0.0`; the flat-top `3` was the default through `27.1.x`), **upright `5`**, **open `4`**, **straight-stem `6` and `9`**, **spurred `G`**, and **footed `1`** are the defaults.
   - **Contextual figure punctuation (`calt`):** Between two digits, `:` automatically substitutes a larger, more open, vertically centered `colon.fig` (for times like `18:30`), and `-` substitutes a shorter, x-height-centered `hyphen.fig`.
   - **Weather units:** Sized degree ring `°`, true minus `−` (`U+2212`) matched to figure width and height, composed `℉` (`U+2109`) and `℃` (`U+2103`), arrows, superscripts, and fractions (`¼ ½ ¾`, arbitrary `frac`).
 - **Axes:**
@@ -68,7 +70,7 @@ Primary interface, label, body, and UI display typeface.
   - **Character variants (`cv*`):**
     - `cv01` Alternate `1` · `cv02` Closed `4` · `cv03` Curved `6` · `cv04` Curved `9`
     - `cv05` Lowercase `l` without tail · `cv06` Simplified `u` · `cv07` Alternate `ß`
-    - `cv08` Uppercase `I` without serif · `cv09` Round-top `3` · `cv10` Capital `G` without spur
+    - `cv08` Uppercase `I` without serif · `cv09` Flat-top `3` · `cv10` Capital `G` without spur
     - `cv11` Single-story `a` · `cv12` Compact `f` · `cv13` Compact `t`
   - **Other:** `aalt`, `dlig`, `salt`
 
